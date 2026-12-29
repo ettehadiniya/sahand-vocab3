@@ -1,0 +1,2003 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B1120" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="VOCAB 3" />
+  <title>VOCAB 3 | کسری پلاس</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <style>
+    :root {
+      --navy-950: #060a14;
+      --navy-900: #0B1120;
+      --navy-800: #111a2e;
+      --navy-700: #1b2845;
+      --crimson-900: #5c0c24;
+      --crimson-700: #881337;
+      --crimson-500: #be123c;
+      --gold-500: #F59E0B;
+      --gold-400: #FBBF24;
+      --gold-300: #FDE68A;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.2);
+      --green: #10b981;
+      --red: #ef4444;
+      --blue: #3b82f6;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100dvh;
+      width: 100%;
+      overflow: hidden;
+      background: var(--navy-900);
+      color: var(--text-main);
+      font-family: Vazirmatn, "IRANSans", "Segoe UI", Tahoma, Arial, sans-serif;
+      line-height: 1.5;
+    }
+
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100dvh;
+      max-width: 780px;
+      margin: 0 auto;
+      background: linear-gradient(180deg, var(--navy-900) 0%, #0d1528 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Top Official Branding Bar */
+    .brand-bar {
+      background: linear-gradient(90deg, var(--crimson-900), var(--crimson-700), var(--navy-800));
+      border-bottom: 1px solid rgba(245, 158, 11, 0.35);
+      padding: 7px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #ffffff;
+      padding: 2px;
+      object-fit: contain;
+      flex-shrink: 0;
+      border: 1.5px solid rgba(245, 158, 11, 0.7);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .free-badge {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: var(--gold-300);
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 999px;
+      margin-top: 2px;
+      width: fit-content;
+    }
+
+    .brand-info {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--gold-300);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 0.7rem;
+      color: #e2e8f0;
+      opacity: 0.92;
+    }
+
+    .brand-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn-install-top {
+      background: var(--gold-500);
+      color: var(--navy-950);
+      border: none;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 2px 8px rgba(245, 158, 11, 0.35);
+    }
+
+    .btn-install-top:active { transform: scale(0.96); }
+
+    .countdown-pill {
+      background: rgba(11, 17, 32, 0.65);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: var(--gold-400);
+      border-radius: 999px;
+      padding: 3px 8px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* Main Content Area */
+    .main-area {
+      flex: 1;
+      min-height: 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tab-panel {
+      display: none;
+      height: 100%;
+      width: 100%;
+    }
+
+    .tab-panel.active {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .scroll-panel {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px;
+      padding-bottom: 24px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      background: var(--navy-950);
+      border-top: 1px solid var(--border);
+      padding: 5px 4px calc(5px + env(safe-area-inset-bottom));
+      flex-shrink: 0;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.68rem;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 4px 2px;
+      border-radius: 10px;
+      cursor: pointer;
+      min-width: 0;
+    }
+
+    .nav-btn .nav-ico { font-size: 1.15rem; line-height: 1; }
+    .nav-btn.active {
+      color: var(--gold-400);
+      background: rgba(245, 158, 11, 0.12);
+    }
+
+    /* Review Tab (Strictly fits 100dvh, NO outer scroll) */
+    .review-wrap {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      padding: 8px 12px 10px;
+      gap: 8px;
+      overflow: hidden;
+    }
+
+    .review-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .stat-chips {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    .chip {
+      background: var(--navy-800);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 0.7rem;
+      color: #cbd5e1;
+      white-space: nowrap;
+    }
+
+    .chip b { color: var(--gold-400); }
+
+    .review-tools {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .tool-pill {
+      background: var(--navy-800);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      border-radius: 999px;
+      padding: 4px 9px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .tool-pill.on {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: rgba(245, 158, 11, 0.6);
+      color: var(--gold-400);
+    }
+
+    .tool-pill.starred {
+      background: rgba(245, 158, 11, 0.22);
+      border-color: var(--gold-500);
+      color: var(--gold-400);
+    }
+
+    /* Flashcard Container */
+    .card-stage {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(145deg, var(--navy-800), #15213a);
+      border: 1px solid rgba(245, 158, 11, 0.25);
+      border-radius: 20px;
+      padding: 14px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      overflow-y: auto;
+      position: relative;
+    }
+
+    .card-meta-tiny {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      text-align: center;
+      margin-bottom: 6px;
+      flex-shrink: 0;
+    }
+
+    .card-front-view {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 14px;
+    }
+
+    .word-en-big {
+      font-family: "Segoe UI", Arial, sans-serif;
+      direction: ltr;
+      font-size: clamp(1.85rem, 6.5vw, 2.75rem);
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: 0.3px;
+      line-height: 1.25;
+      word-break: break-word;
+    }
+
+    .word-pron {
+      font-size: 0.95rem;
+      color: var(--gold-300);
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.25);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .audio-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .audio-btn {
+      background: rgba(136, 19, 55, 0.45);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fff;
+      border-radius: 12px;
+      padding: 7px 13px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .audio-btn.slow {
+      background: rgba(59, 130, 246, 0.2);
+      border-color: rgba(59, 130, 246, 0.5);
+    }
+
+    .audio-btn:active { transform: scale(0.96); }
+
+    .card-back-view {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .back-q-small {
+      direction: ltr;
+      text-align: center;
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      border-bottom: 1px dashed var(--border);
+      padding-bottom: 6px;
+    }
+
+    .meaning-fa-big {
+      text-align: center;
+      font-size: clamp(1.55rem, 5.5vw, 2.25rem);
+      font-weight: 900;
+      color: var(--gold-400);
+      line-height: 1.35;
+    }
+
+    .example-box {
+      background: rgba(6, 10, 20, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .example-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .example-en {
+      direction: ltr;
+      text-align: left;
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #f1f5f9;
+      line-height: 1.5;
+    }
+
+    .example-fa {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      border-top: 1px solid rgba(148, 163, 184, 0.15);
+      padding-top: 6px;
+    }
+
+    /* Action Footer in Review */
+    .review-controls {
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: linear-gradient(90deg, var(--crimson-700), var(--crimson-500));
+      color: #fff;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 14px;
+      padding: 12px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .btn-primary:active { transform: scale(0.98); }
+
+    .fsrs-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .fsrs-btn {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 4px;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      color: #fff;
+      min-width: 0;
+    }
+
+    .fsrs-btn .lbl { font-size: 0.78rem; font-weight: 800; }
+    .fsrs-btn .sub { font-size: 0.65rem; opacity: 0.85; }
+
+    .fsrs-again { background: rgba(239, 68, 68, 0.22); border-color: rgba(239, 68, 68, 0.6); }
+    .fsrs-hard { background: rgba(245, 158, 11, 0.2); border-color: rgba(245, 158, 11, 0.6); }
+    .fsrs-good { background: rgba(16, 185, 129, 0.22); border-color: rgba(16, 185, 129, 0.6); }
+    .fsrs-easy { background: rgba(59, 130, 246, 0.22); border-color: rgba(59, 130, 246, 0.6); }
+
+    .nav-arrows {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-ghost {
+      background: var(--navy-800);
+      border: 1px solid var(--border);
+      color: #e2e8f0;
+      border-radius: 11px;
+      padding: 7px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .btn-ghost:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    /* Completion / Limit Box */
+    .empty-state {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 12px;
+      padding: 16px;
+    }
+
+    .empty-icon { font-size: 3rem; }
+    .empty-title { font-size: 1.2rem; font-weight: 800; color: var(--gold-400); }
+    .empty-desc { font-size: 0.85rem; color: #cbd5e1; max-width: 340px; }
+    .empty-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+
+    /* Cards & Grids for Chapters, Quiz, Dictionary, Settings */
+    .section-card {
+      background: var(--navy-800);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px;
+      margin-bottom: 11px;
+    }
+
+    .section-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--gold-400);
+      margin-bottom: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .grid-2 > * {
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .ch-item {
+      background: rgba(11, 17, 32, 0.7);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      cursor: pointer;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .ch-item.selected {
+      border-color: rgba(245, 158, 11, 0.65);
+      background: rgba(245, 158, 11, 0.08);
+    }
+
+    .ch-item input {
+      margin-top: 3px;
+      accent-color: var(--gold-500);
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .ch-text {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .ch-name {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #f8fafc;
+      line-height: 1.35;
+    }
+
+    .ch-count {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Inputs & Controls */
+    .input, select {
+      width: 100%;
+      background: var(--navy-900);
+      border: 1px solid var(--border);
+      color: #fff;
+      border-radius: 11px;
+      padding: 9px 11px;
+      font-family: inherit;
+      font-size: 0.84rem;
+    }
+
+    .btn-sm {
+      background: var(--navy-700);
+      border: 1px solid var(--border);
+      color: #fff;
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-gold {
+      background: var(--gold-500);
+      color: var(--navy-950);
+      border: none;
+    }
+
+    /* Quiz Styles */
+    .quiz-q-box {
+      background: rgba(6, 10, 20, 0.6);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .quiz-q-text {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #fff;
+      margin-top: 6px;
+    }
+
+    .quiz-opt {
+      width: 100%;
+      text-align: right;
+      background: var(--navy-900);
+      border: 1px solid var(--border);
+      color: #f8fafc;
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .quiz-opt.correct {
+      background: rgba(16, 185, 129, 0.25);
+      border-color: var(--green);
+      color: #a7f3d0;
+    }
+
+    .quiz-opt.wrong {
+      background: rgba(239, 68, 68, 0.25);
+      border-color: var(--red);
+      color: #fecaca;
+    }
+
+    /* Dictionary List */
+    .dict-row {
+      background: rgba(11, 17, 32, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .dict-main { min-width: 0; flex: 1; }
+    .dict-en { font-family: "Segoe UI", Arial, sans-serif; font-weight: 800; font-size: 0.95rem; color: #fff; direction: ltr; text-align: right; }
+    .dict-fa { font-size: 0.85rem; color: var(--gold-400); font-weight: 700; }
+    .dict-pr { font-size: 0.72rem; color: var(--text-muted); }
+
+    /* Support Box */
+    .support-card {
+      background: linear-gradient(135deg, rgba(136, 19, 55, 0.35), rgba(11, 17, 32, 0.9));
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      border-radius: 16px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .phone-display {
+      direction: ltr;
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: var(--gold-400);
+      letter-spacing: 1px;
+      margin: 8px 0;
+    }
+
+    /* Modal & Toast */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background: var(--navy-800);
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      border-radius: 18px;
+      padding: 16px;
+      max-width: 420px;
+      width: 100%;
+      max-height: 85dvh;
+      overflow-y: auto;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 72px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--gold-500);
+      color: var(--navy-950);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+      z-index: 200;
+      display: none;
+      white-space: nowrap;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Official Branding Header -->
+    <header class="brand-bar">
+      <div class="brand-left">
+        <img src="./icon-192.png" alt="VOCAB 3 Logo" class="brand-logo" />
+        <div class="brand-info">
+          <div class="brand-title">کسری پلاس - دستیار هوشمند هنرجویان تربیت بدنی</div>
+          <div class="free-badge">نسخه رایگان</div>
+        </div>
+      </div>
+      <div class="brand-actions">
+        <span id="countdownPill" class="countdown-pill">⏳ ...</span>
+        <button id="btnInstallTop" class="btn-install-top" onclick="openInstallModal()">📲 نصب اپ</button>
+      </div>
+    </header>
+
+    <!-- Main Panels -->
+    <main class="main-area">
+      <!-- TAB 1: LEITNER REVIEW -->
+      <section id="tab-review" class="tab-panel active">
+        <div class="review-wrap">
+          <div class="review-topbar">
+            <div class="stat-chips">
+              <span class="chip">امروز: <b id="statToday">0/50</b></span>
+              <span class="chip">صف مرور: <b id="statDue">0</b></span>
+              <span class="chip">ستاره‌دار: <b id="statStar">0</b></span>
+            </div>
+            <div class="review-tools">
+              <button id="btnStarFilter" class="tool-pill" onclick="toggleStarOnlyFilter()" title="فقط ستاره‌دارها">⭐ فیلتر</button>
+              <button id="btnAutoSpeak" class="tool-pill on" onclick="toggleAutoSpeak()" title="پخش خودکار تلفظ">🔊 خودکار</button>
+              <button id="btnStarCard" class="tool-pill" onclick="toggleStarCurrent()" title="ستاره‌دار کردن این لغت (S)">☆</button>
+            </div>
+          </div>
+
+          <!-- Flashcard Stage -->
+          <div id="cardStage" class="card-stage">
+            <div id="cardMetaTiny" class="card-meta-tiny">پودمان ۳ · فصل ۱</div>
+
+            <!-- Front -->
+            <div id="cardFront" class="card-front-view">
+              <div id="frontWordEn" class="word-en-big">Communications</div>
+              <div id="frontPron" class="word-pron">تلفظ تقریبی: کامیونیکیشنز</div>
+              <div class="audio-row">
+                <button class="audio-btn" onclick="speakWord(1.0)">🔊 تلفظ عادی</button>
+                <button class="audio-btn slow" onclick="speakWord(0.65)">🐢 تلفظ آهسته</button>
+              </div>
+            </div>
+
+            <!-- Back -->
+            <div id="cardBack" class="card-back-view hidden">
+              <div id="backWordSmall" class="back-q-small">Communications</div>
+              <div id="backMeaningFa" class="meaning-fa-big">ارتباطات</div>
+              <div class="audio-row">
+                <button class="audio-btn" onclick="speakWord(1.0)">🔊 تلفظ واژه</button>
+                <button class="audio-btn slow" onclick="speakWord(0.65)">🐢 آهسته</button>
+              </div>
+              <div class="example-box">
+                <div class="example-head">
+                  <span>مثال کاربردی در تربیت بدنی</span>
+                  <div style="display:flex;gap:5px;">
+                    <button class="btn-sm" onclick="speakExample(1.0)">🔊 جمله</button>
+                    <button class="btn-sm" onclick="speakExample(0.65)">🐢 آهسته</button>
+                  </div>
+                </div>
+                <div id="backExEn" class="example-en">Good communications help our team win.</div>
+                <div id="backExFa" class="example-fa">ارتباطات خوب به تیم ما کمک می‌کند برنده شود.</div>
+              </div>
+            </div>
+
+            <!-- Limit Reached / Queue Empty -->
+            <div id="cardEmpty" class="empty-state hidden">
+              <div id="emptyIcon" class="empty-icon">🎉</div>
+              <div id="emptyTitle" class="empty-title">سقف مرور روزانه تکمیل شد!</div>
+              <div id="emptyDesc" class="empty-desc">آفرین! تعداد کارت هدف امروزت را مرور کردی.</div>
+              <div class="empty-actions">
+                <button id="btnAdd20" class="btn-sm btn-gold" onclick="increaseDailyLimitBy20()">➕ ۲۰ کارت بیشتر</button>
+                <button class="btn-sm" onclick="resetTodayCount()">🔄 صفر کردن شمارنده امروز</button>
+                <button class="btn-sm" onclick="switchTab('quiz')">📝 رفتن به آزمون</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Controls -->
+          <div id="reviewControls" class="review-controls">
+            <button id="btnShowAnswer" class="btn-primary" onclick="flipCard()">نمایش معنی و مثال (Space)</button>
+            <div id="fsrsButtons" class="fsrs-grid hidden">
+              <button class="fsrs-btn fsrs-again" onclick="rateCard(1)">
+                <span class="lbl">۱. دوباره</span>
+                <span id="int1" class="sub">۱۰ دقیقه</span>
+              </button>
+              <button class="fsrs-btn fsrs-hard" onclick="rateCard(2)">
+                <span class="lbl">۲. سخت</span>
+                <span id="int2" class="sub">۱ روز</span>
+              </button>
+              <button class="fsrs-btn fsrs-good" onclick="rateCard(3)">
+                <span class="lbl">۳. خوب</span>
+                <span id="int3" class="sub">۳ روز</span>
+              </button>
+              <button class="fsrs-btn fsrs-easy" onclick="rateCard(4)">
+                <span class="lbl">۴. آسان</span>
+                <span id="int4" class="sub">۶ روز</span>
+              </button>
+            </div>
+            <div class="nav-arrows">
+              <button id="btnPrevCard" class="btn-ghost" onclick="navigateCard(-1)">→ کارت قبلی</button>
+              <span id="cardPosText" style="font-size:0.74rem;color:var(--text-muted);">1 / 10</span>
+              <button id="btnNextCard" class="btn-ghost" onclick="navigateCard(1)">کارت بعدی ←</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: QUIZ -->
+      <section id="tab-quiz" class="tab-panel">
+        <div class="scroll-panel">
+          <div id="quizSetup" class="section-card">
+            <div class="section-title">
+              <span>📝 آزمون چهارگزینه‌ای هوشمند</span>
+              <span id="quizPoolBadge" class="chip">0 لغت فعال</span>
+            </div>
+            <div class="grid-2" style="margin-bottom:10px;">
+              <div>
+                <label style="font-size:0.74rem;color:var(--text-muted);display:block;margin-bottom:4px;">نوع سؤالات:</label>
+                <select id="quizMode">
+                  <option value="mixed">ترکیبی (پیشنهادی)</option>
+                  <option value="en2fa">انگلیسی به فارسی</option>
+                  <option value="fa2en">فارسی به انگلیسی</option>
+                  <option value="cloze">جای خالی در جمله</option>
+                </select>
+              </div>
+              <div>
+                <label style="font-size:0.74rem;color:var(--text-muted);display:block;margin-bottom:4px;">تعداد سؤال:</label>
+                <select id="quizCount">
+                  <option value="10">۱۰ سؤال</option>
+                  <option value="20" selected>۲۰ سؤال</option>
+                  <option value="30">۳۰ سؤال</option>
+                  <option value="50">۵۰ سؤال</option>
+                </select>
+              </div>
+            </div>
+            <button class="btn-primary" onclick="startQuiz()">شروع آزمون استاندارد</button>
+          </div>
+
+          <div id="quizActive" class="section-card hidden">
+            <div class="section-title">
+              <span id="quizProgress">سؤال ۱ از ۲۰</span>
+              <span id="quizTimer" class="chip">⏱ 00:00</span>
+            </div>
+            <div class="quiz-q-box">
+              <div id="quizPromptType" style="font-size:0.72rem;color:var(--gold-300);">معنی فارسی واژه زیر چیست؟</div>
+              <div id="quizPromptText" class="quiz-q-text">Communications</div>
+              <div style="margin-top:8px;">
+                <button id="quizSpeakBtn" class="btn-sm" onclick="speakQuizWord()">🔊 تلفظ واژه</button>
+              </div>
+            </div>
+            <div id="quizOptions"></div>
+            <button id="btnQuizNext" class="btn-primary hidden" onclick="nextQuizQuestion()" style="margin-top:6px;">سؤال بعدی ←</button>
+          </div>
+
+          <div id="quizResult" class="section-card hidden" style="text-align:center;">
+            <div style="font-size:2.5rem;margin-bottom:6px;">🏆</div>
+            <div class="section-title" style="justify-content:center;">کارنامه آزمون</div>
+            <div id="quizScoreBig" style="font-size:2rem;font-weight:900;color:var(--gold-400);margin:6px 0;">0%</div>
+            <div id="quizStatsText" style="font-size:0.85rem;color:#cbd5e1;margin-bottom:12px;"></div>
+            <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:12px;">
+              <button id="btnStarMistakes" class="btn-sm btn-gold" onclick="starQuizMistakes()">⭐ افزودن غلط‌ها به ستاره‌دارها</button>
+              <button class="btn-sm" onclick="resetQuizUI()">🔄 آزمون جدید</button>
+            </div>
+            <div id="quizMistakesList" style="text-align:right;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: CHAPTERS PICKER -->
+      <section id="tab-chapters" class="tab-panel">
+        <div class="scroll-panel">
+          <div class="section-card">
+            <div class="section-title">
+              <span>📚 انتخاب چندفصلی (۱۶ فصل کتاب)</span>
+              <span id="selectedStats" class="chip">0 لغت</span>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
+              <button class="btn-sm" onclick="selectAllChapters(true)">✅ انتخاب همه</button>
+              <button class="btn-sm" onclick="selectAllChapters(false)">⬜ لغو همه</button>
+              <button class="btn-sm btn-gold" onclick="applyChaptersAndGo('review')">▶ شروع مرور</button>
+              <button class="btn-sm" onclick="applyChaptersAndGo('quiz')">📝 شروع آزمون</button>
+            </div>
+            <div id="chaptersGrid" class="grid-2"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: DICTIONARY / SEARCH -->
+      <section id="tab-dict" class="tab-panel">
+        <div class="scroll-panel">
+          <div class="section-card">
+            <div class="section-title">
+              <span>🔎 واژه‌نامه جامع پودمان ۳</span>
+              <span id="dictCountBadge" class="chip">0 لغت</span>
+            </div>
+            <div class="grid-2" style="margin-bottom:10px;">
+              <input id="dictSearch" class="input" type="text" placeholder="جست‌وجوی انگلیسی یا فارسی..." oninput="renderDictionary()" />
+              <select id="dictChapterFilter" onchange="renderDictionary()">
+                <option value="all">همه ۱۶ فصل</option>
+              </select>
+            </div>
+            <div id="dictList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: SETTINGS & TOOLS -->
+      <section id="tab-settings" class="tab-panel">
+        <div class="scroll-panel">
+          <!-- Daily Review Limit -->
+          <div class="section-card">
+            <div class="section-title">
+              <span>🎯 سقف مرور روزانه (الگوریتم FSRS v4.5)</span>
+              <span id="limitTodayInfo" class="chip">امروز: 0 / 50</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+              <button class="btn-sm" onclick="adjustDailyLimit(-5)">-۵</button>
+              <input id="limitRange" type="range" min="0" max="500" step="5" style="flex:1;accent-color:var(--gold-500);" oninput="setDailyLimit(this.value)" />
+              <button class="btn-sm" onclick="adjustDailyLimit(5)">+۵</button>
+              <input id="limitNum" type="number" min="0" max="500" class="input" style="width:76px;text-align:center;" onchange="setDailyLimit(this.value)" />
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn-sm" onclick="resetTodayCount()">🔄 صفر کردن شمارنده امروز</button>
+              <span style="font-size:0.72rem;color:var(--text-muted);align-self:center;">عدد ۰ یعنی بدون محدودیت روزانه</span>
+            </div>
+          </div>
+
+          <!-- Pomodoro & Exam Date -->
+          <div class="grid-2" style="margin-bottom:11px;">
+            <div class="section-card" style="margin-bottom:0;">
+              <div class="section-title"><span>🍅 تایمر پومودورو</span></div>
+              <div id="pomoDisplay" style="font-size:1.7rem;font-weight:900;text-align:center;color:var(--gold-400);direction:ltr;margin:4px 0;">25:00</div>
+              <div id="pomoModeLabel" style="font-size:0.7rem;color:var(--text-muted);text-align:center;margin-bottom:8px;">تمرکز ۲۵ دقیقه‌ای</div>
+              <div style="display:flex;gap:5px;justify-content:center;flex-wrap:wrap;">
+                <button id="btnPomoStart" class="btn-sm btn-gold" onclick="togglePomodoro()">▶ شروع</button>
+                <button class="btn-sm" onclick="resetPomodoro()">↺ ریست</button>
+              </div>
+            </div>
+
+            <div class="section-card" style="margin-bottom:0;">
+              <div class="section-title"><span>📅 تاریخ آزمون</span></div>
+              <input id="examDateInput" type="date" class="input" onchange="updateExamDate(this.value)" />
+              <div id="examDaysLeft" style="font-size:0.76rem;color:var(--gold-300);margin-top:8px;text-align:center;"></div>
+            </div>
+          </div>
+
+          <!-- Backup & PWA Install -->
+          <div class="section-card">
+            <div class="section-title"><span>💾 پشتیبان‌گیری و نصب اپلیکیشن</span></div>
+            <div style="display:flex;gap:7px;flex-wrap:wrap;">
+              <button class="btn-sm btn-gold" onclick="openInstallModal()">📲 راهنما و نصب روی گوشی</button>
+              <button class="btn-sm" onclick="exportBackupJSON()">⬇ دانلود پشتیبان JSON</button>
+              <label class="btn-sm" style="cursor:pointer;">
+                ⬆ بازیابی JSON
+                <input type="file" accept=".json" class="hidden" onchange="importBackupJSON(event)" />
+              </label>
+              <button class="btn-sm" style="background:rgba(239,68,68,0.2);border-color:rgba(239,68,68,0.5);" onclick="resetAllProgress()">🗑 پاکسازی پیشرفت</button>
+            </div>
+          </div>
+
+          <!-- Support Card -->
+          <div class="support-card">
+            <div style="font-size:0.86rem;font-weight:800;color:#fff;">پشتیبانی و ارتباط با مؤلف</div>
+            <div style="font-size:0.75rem;color:#cbd5e1;margin-top:2px;">تهیه و تنظیم: اتحادی نیا · هنرستان تربیت بدنی سهند نیشابور</div>
+            <div class="phone-display">09150100935</div>
+            <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+              <a href="tel:09150100935" class="btn-sm btn-gold" style="text-decoration:none;">📞 تماس مستقیم</a>
+              <button class="btn-sm" onclick="copySupportPhone()">📋 کپی شماره</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-tab="review" onclick="switchTab('review')">
+        <span class="nav-ico">🗂️</span><span>لایتنر</span>
+      </button>
+      <button class="nav-btn" data-tab="quiz" onclick="switchTab('quiz')">
+        <span class="nav-ico">📝</span><span>آزمون</span>
+      </button>
+      <button class="nav-btn" data-tab="chapters" onclick="switchTab('chapters')">
+        <span class="nav-ico">📚</span><span>فصول</span>
+      </button>
+      <button class="nav-btn" data-tab="dict" onclick="switchTab('dict')">
+        <span class="nav-ico">🔎</span><span>واژه‌نامه</span>
+      </button>
+      <button class="nav-btn" data-tab="settings" onclick="switchTab('settings')">
+        <span class="nav-ico">⚙️</span><span>تنظیمات</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Install PWA Modal -->
+  <div id="installModal" class="modal-backdrop" onclick="if(event.target===this) closeInstallModal()">
+    <div class="modal-box">
+      <div class="section-title">
+        <span>📲 نصب اپلیکیشن VOCAB 3 روی گوشی</span>
+        <button class="btn-sm" onclick="closeInstallModal()">✕</button>
+      </div>
+      <div id="installPromptArea" class="hidden" style="margin-bottom:12px;">
+        <button class="btn-primary" onclick="triggerNativeInstall()">نصب فوری روی گوشی (تک‌کلیک)</button>
+      </div>
+      <div style="font-size:0.8rem;color:#e2e8f0;line-height:1.7;">
+        <p style="margin-bottom:8px;"><b>🤖 اندروید (مرورگر Chrome):</b><br>روی منوی سه‌نقطه (⋮) بالا سمت راست بزنید و گزینه <b>Install app</b> یا <b>Add to Home screen</b> (افزودن به صفحه اصلی) را انتخاب کنید.</p>
+        <p style="margin-bottom:8px;"><b>🍎 آیفون (مرورگر Safari):</b><br>روی دکمه اشتراک‌گذاری <b>Share (⬆️)</b> در پایین صفحه بزنید و گزینه <b>Add to Home Screen</b> را انتخاب کنید.</p>
+        <p style="font-size:0.74rem;color:var(--gold-300);">پس از نصب، برنامه بدون نیاز به اینترنت و به‌صورت تمام‌صفحه اجرا می‌شود.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const CHAPTERS = [{"id": 1, "title": "فصل ۱: اصطلاحات پایه ارتباطات"}, {"id": 2, "title": "فصل ۲: ارتباط تصویری و فناوری"}, {"id": 3, "title": "فصل ۳: مفاهیم پایه تربیت بدنی"}, {"id": 4, "title": "فصل ۴: آمادگی جسمانی"}, {"id": 5, "title": "فصل ۵: مزایای تربیت بدنی و سلامت"}, {"id": 6, "title": "فصل ۶: تربیت بدنی در آسیا"}, {"id": 7, "title": "فصل ۷: استرالیا و کانادا"}, {"id": 8, "title": "فصل ۸: تربیت بدنی در اروپا"}, {"id": 9, "title": "فصل ۹: اهمیت تربیت بدنی در عصر مدرن"}, {"id": 10, "title": "فصل ۱۰: افزایش آمادگی جسمانی"}, {"id": 11, "title": "فصل ۱۱: سبک زندگی سالم"}, {"id": 12, "title": "فصل ۱۲: تغذیه ورزشی (قبل و حین تمرین)"}, {"id": 13, "title": "فصل ۱۳: تغذیه ورزشی (پس از تمرین)"}, {"id": 14, "title": "فصل ۱۴: المپیک جوانان (YOG)"}, {"id": 15, "title": "فصل ۱۵: رشته‌های المپیک جوانان"}, {"id": 16, "title": "فصل ۱۶: حرفه‌های ورزشی و هرم آموزش"}];
+    const CARDS = [{"id": 1, "ch": 1, "en": "Communications", "fa": "ارتباطات", "pr": "کامیونیکیشنز", "ex": "Good communications help our team win.", "exFa": "ارتباطات خوب به تیم ما کمک می‌کند برنده شود."}, {"id": 2, "ch": 1, "en": "Communication process", "fa": "فرایند ارتباط", "pr": "کامیونیکیشن پراسس", "ex": "The communication process starts with a sender.", "exFa": "فرایند ارتباط با یک فرستنده شروع می‌شود."}, {"id": 3, "ch": 1, "en": "Sender / Source", "fa": "فرستنده / منبع", "pr": "سندر / سورس", "ex": "The coach is the sender of the message.", "exFa": "مربی فرستنده پیام است."}, {"id": 4, "ch": 1, "en": "Receiver / Reception", "fa": "گیرنده / دریافت", "pr": "ریسیور / ریسپشن", "ex": "The player is the receiver in the gym.", "exFa": "بازیکن در سالن ورزشی گیرنده است."}, {"id": 5, "ch": 1, "en": "Encoding", "fa": "رمزگذاری", "pr": "انکودینگ", "ex": "Encoding turns ideas into clear words.", "exFa": "رمزگذاری ایده‌ها را به کلمات واضح تبدیل می‌کند."}, {"id": 6, "ch": 1, "en": "Decoding", "fa": "رمزگشایی", "pr": "دیکودینگ", "ex": "Players use decoding to understand the tactic.", "exFa": "بازیکنان برای فهمیدن تاکتیک از رمزگشایی استفاده می‌کنند."}, {"id": 7, "ch": 1, "en": "Channel", "fa": "کانال ارتباطی", "pr": "چنل", "ex": "Speech is a fast channel during a match.", "exFa": "گفتار یک کانال سریع در طول مسابقه است."}, {"id": 8, "ch": 1, "en": "Feedback", "fa": "بازخورد", "pr": "فیدبک", "ex": "The teacher gives positive feedback to students.", "exFa": "معلم به دانش‌آموزان بازخورد مثبت می‌دهد."}, {"id": 9, "ch": 1, "en": "Message", "fa": "پیام", "pr": "مسج", "ex": "The coach sent a short message to the team.", "exFa": "مربی یک پیام کوتاه برای تیم فرستاد."}, {"id": 10, "ch": 1, "en": "Noise", "fa": "نویز / اختلال ارتباطی", "pr": "نویز", "ex": "Loud crowd noise can block the coach's voice.", "exFa": "نویز بلند تماشاگران می‌تواند مانع شنیدن صدای مربی شود."}, {"id": 11, "ch": 1, "en": "Semantic", "fa": "معنایی / معناشناختی", "pr": "سمنتیک", "ex": "Clear terms prevent semantic problems.", "exFa": "اصطلاحات واضح از مشکلات معنایی جلوگیری می‌کنند."}, {"id": 12, "ch": 1, "en": "Response", "fa": "پاسخ / واکنش", "pr": "ریسپانس", "ex": "Fast response is key in sports.", "exFa": "واکنش سریع در ورزش کلیدی است."}, {"id": 13, "ch": 1, "en": "Communication Environment", "fa": "محیط ارتباطی", "pr": "کامیونیکیشن اینوایرونمنت", "ex": "A quiet gym is a good communication environment.", "exFa": "یک سالن آرام، محیط ارتباطی خوبی است."}, {"id": 14, "ch": 1, "en": "Verbal Communication", "fa": "ارتباط کلامی", "pr": "وربال کامیونیکیشن", "ex": "The coach uses verbal communication to explain rules.", "exFa": "مربی از ارتباط کلامی برای توضیح قوانین استفاده می‌کند."}, {"id": 15, "ch": 1, "en": "Face-to-Face", "fa": "رودررو", "pr": "فیس تو فیس", "ex": "We had a face-to-face talk before the game.", "exFa": "قبل از بازی گفت‌وگوی رودررو داشتیم."}, {"id": 16, "ch": 1, "en": "Non-Verbal Communication", "fa": "ارتباط غیرکلامی", "pr": "نان-وربال کامیونیکیشن", "ex": "Hand signs are a type of non-verbal communication.", "exFa": "علامت‌های دست نوعی ارتباط غیرکلامی هستند."}, {"id": 17, "ch": 1, "en": "Written Communication", "fa": "ارتباط نوشتاری", "pr": "ریتن کامیونیکیشن", "ex": "A player contract is written communication.", "exFa": "قرارداد بازیکن یک ارتباط نوشتاری است."}, {"id": 18, "ch": 1, "en": "Listening Communication", "fa": "ارتباط شنیداری", "pr": "لیسنینگ کامیونیکیشن", "ex": "Listening communication helps players learn tactics.", "exFa": "ارتباط شنیداری به بازیکنان کمک می‌کند تاکتیک‌ها را یاد بگیرند."}, {"id": 19, "ch": 1, "en": "Act of Listening", "fa": "عمل شنیدن", "pr": "اکت آو لیسنینگ", "ex": "The act of listening needs focus and attention.", "exFa": "عمل شنیدن به تمرکز و دقت نیاز دارد."}, {"id": 20, "ch": 1, "en": "Active Listening", "fa": "شنیدن فعال", "pr": "اکتیو لیسنینگ", "ex": "Active listening improves teamwork on the court.", "exFa": "شنیدن فعال کار تیمی را در زمین بهبود می‌بخشد."}, {"id": 21, "ch": 1, "en": "Virtual space", "fa": "فضای مجازی", "pr": "ویرچوال اسپیس", "ex": "We share training videos in virtual space.", "exFa": "ما ویدیوهای تمرینی را در فضای مجازی به اشتراک می‌گذاریم."}, {"id": 22, "ch": 1, "en": "Physical education class", "fa": "کلاس تربیت بدنی", "pr": "فیزیکال اجوکیشن کلاس", "ex": "Our physical education class starts at eight.", "exFa": "کلاس تربیت بدنی ما ساعت هشت شروع می‌شود."}, {"id": 23, "ch": 1, "en": "Technique", "fa": "تکنیک", "pr": "تکنیک", "ex": "Practice this shooting technique every day.", "exFa": "این تکنیک شوت‌زنی را هر روز تمرین کن."}, {"id": 24, "ch": 1, "en": "Attendance", "fa": "حضور و غیاب", "pr": "اتندنس", "ex": "The teacher checks attendance at the start.", "exFa": "معلم در شروع کلاس حضور و غیاب می‌کند."}, {"id": 25, "ch": 2, "en": "Visual Communication", "fa": "ارتباط تصویری / دیداری", "pr": "ویژوال کامیونیکیشن", "ex": "Posters and videos are visual communication.", "exFa": "پوسترها و ویدیوها ارتباط تصویری هستند."}, {"id": 26, "ch": 2, "en": "Instagram", "fa": "اینستاگرام", "pr": "اینستاگرام", "ex": "Many sports clubs post news on Instagram.", "exFa": "بسیاری از باشگاه‌های ورزشی اخبار را در اینستاگرام می‌گذارند."}, {"id": 27, "ch": 2, "en": "Youtube", "fa": "یوتیوب", "pr": "یوتیوب", "ex": "I watch basketball drills on Youtube.", "exFa": "من تمرین‌های بسکتبال را در یوتیوب تماشا می‌کنم."}, {"id": 28, "ch": 2, "en": "Video Call", "fa": "تماس تصویری", "pr": "ویدئو کال", "ex": "The coach held an online video call.", "exFa": "مربی یک تماس تصویری آنلاین برگزار کرد."}, {"id": 29, "ch": 2, "en": "Pandemic Covid 19", "fa": "همه‌گیری کرونا", "pr": "پاندمیک کووید نوزده", "ex": "Pandemic Covid 19 stopped many sports events.", "exFa": "همه‌گیری کرونا بسیاری از رویدادهای ورزشی را متوقف کرد."}, {"id": 30, "ch": 2, "en": "Sport industry", "fa": "صنعت ورزش", "pr": "اسپورت اینداستری", "ex": "The sport industry creates many jobs.", "exFa": "صنعت ورزش شغل‌های زیادی ایجاد می‌کند."}, {"id": 31, "ch": 2, "en": "Spectator", "fa": "تماشاگر", "pr": "اسپکتیتور", "ex": "Every spectator cheered for the home team.", "exFa": "هر تماشاگر تیم میزبان را تشویق کرد."}, {"id": 32, "ch": 2, "en": "Audience", "fa": "مخاطب", "pr": "آدینس", "ex": "Television has a huge sports audience.", "exFa": "تلویزیون مخاطبان ورزشی بسیار زیادی دارد."}, {"id": 33, "ch": 2, "en": "Advertisement", "fa": "تبلیغات", "pr": "ادورتایزمنت", "ex": "Sports brands use visual advertisement.", "exFa": "برندهای ورزشی از تبلیغات تصویری استفاده می‌کنند."}, {"id": 34, "ch": 2, "en": "Media", "fa": "رسانه", "pr": "مدیا", "ex": "Media covers the Olympic Games live.", "exFa": "رسانه‌ها بازی‌های المپیک را زنده پوشش می‌دهند."}, {"id": 35, "ch": 2, "en": "Television", "fa": "تلویزیون", "pr": "تلویژن", "ex": "We watched the final match on television.", "exFa": "ما مسابقه فینال را از تلویزیون دیدیم."}, {"id": 36, "ch": 2, "en": "Identification card", "fa": "کارت شناسایی", "pr": "آیدنتیفیکیشن کارد", "ex": "Show your identification card at the gate.", "exFa": "کارت شناسایی خود را در ورودی نشان دهید."}, {"id": 37, "ch": 2, "en": "Photo ID", "fa": "کارت عکس‌دار", "pr": "فوتو آیدی", "ex": "Athletes need a photo ID to register.", "exFa": "ورزشکاران برای ثبت‌نام به کارت عکس‌دار نیاز دارند."}, {"id": 38, "ch": 2, "en": "Data", "fa": "داده‌ها", "pr": "دیتا", "ex": "Coaches use data to track player speed.", "exFa": "مربیان از داده‌ها برای بررسی سرعت بازیکن استفاده می‌کنند."}, {"id": 39, "ch": 2, "en": "News", "fa": "اخبار", "pr": "نیوز", "ex": "I read sports news every morning.", "exFa": "من هر روز صبح اخبار ورزشی می‌خوانم."}, {"id": 40, "ch": 2, "en": "Thoughts", "fa": "افکار", "pr": "تاتس", "ex": "Share your thoughts with your teammates.", "exFa": "افکار خود را با هم‌تیمی‌هایتان به اشتراک بگذارید."}, {"id": 41, "ch": 2, "en": "Opinions", "fa": "عقاید / نظرات", "pr": "اپینیونز", "ex": "Players shared their opinions after the match.", "exFa": "بازیکنان پس از مسابقه نظرات خود را گفتند."}, {"id": 42, "ch": 2, "en": "Feelings", "fa": "احساسات", "pr": "فیلینگز", "ex": "Sports help us manage our feelings.", "exFa": "ورزش به ما کمک می‌کند احساسات خود را مدیریت کنیم."}, {"id": 43, "ch": 2, "en": "Symbols", "fa": "علائم / نمادها", "pr": "سمبلز", "ex": "Referees use hand symbols during games.", "exFa": "داوران در طول بازی از علائم دست استفاده می‌کنند."}, {"id": 44, "ch": 2, "en": "Speech", "fa": "گفتار / سخنرانی", "pr": "اسپیچ", "ex": "The captain gave a motivating speech.", "exFa": "کاپیتان یک سخنرانی انگیزشی انجام داد."}, {"id": 45, "ch": 3, "en": "Physical Education (PE)", "fa": "تربیت بدنی", "pr": "فیزیکال اجوکیشن", "ex": "Physical Education builds a healthy body.", "exFa": "تربیت بدنی بدنی سالم می‌سازد."}, {"id": 46, "ch": 3, "en": "Concepts", "fa": "مفاهیم", "pr": "کانسپتس", "ex": "Learn the basic concepts of sports science.", "exFa": "مفاهیم پایه علوم ورزشی را یاد بگیرید."}, {"id": 47, "ch": 3, "en": "Key Words", "fa": "واژگان کلیدی", "pr": "کی وردز", "ex": "Review the key words before the exam.", "exFa": "واژگان کلیدی را قبل از آزمون مرور کنید."}, {"id": 48, "ch": 3, "en": "Definition", "fa": "تعریف", "pr": "دفینیشن", "ex": "Write a simple definition of fitness.", "exFa": "یک تعریف ساده از آمادگی جسمانی بنویسید."}, {"id": 49, "ch": 3, "en": "Instruction", "fa": "آموزش / دستورالعمل", "pr": "اینستراکشن", "ex": "Follow the teacher's instruction carefully.", "exFa": "آموزش و دستورالعمل معلم را با دقت دنبال کنید."}, {"id": 50, "ch": 3, "en": "Development", "fa": "توسعه / رشد", "pr": "دولاپمنت", "ex": "Exercise supports physical development.", "exFa": "تمرین از رشد و توسعه بدنی حمایت می‌کند."}, {"id": 51, "ch": 3, "en": "Care of the body", "fa": "مراقبت از بدن", "pr": "کر آو د بادی", "ex": "PE teaches care of the body.", "exFa": "تربیت بدنی مراقبت از بدن را آموزش می‌دهد."}, {"id": 52, "ch": 3, "en": "Exercise", "fa": "تمرین / ورزش", "pr": "اکسرسایز", "ex": "Daily exercise keeps you strong.", "exFa": "تمرین روزانه شما را قوی نگه می‌دارد."}, {"id": 53, "ch": 3, "en": "Course of study", "fa": "دوره تحصیلی", "pr": "کورس آو استادی", "ex": "PE is an important course of study.", "exFa": "تربیت بدنی یک دوره تحصیلی مهم است."}, {"id": 54, "ch": 3, "en": "Training", "fa": "تمرین دادن / آموزش", "pr": "ترینینگ", "ex": "Good training prepares athletes for matches.", "exFa": "تمرین خوب ورزشکاران را برای مسابقات آماده می‌کند."}, {"id": 55, "ch": 3, "en": "Hygiene", "fa": "بهداشت", "pr": "هایجین", "ex": "Personal hygiene is vital after sweating.", "exFa": "بهداشت فردی پس از تعریق حیاتی است."}, {"id": 56, "ch": 3, "en": "Gymnastics", "fa": "ژیمناستیک", "pr": "جیمنستیکس", "ex": "Gymnastics improves balance and flexibility.", "exFa": "ژیمناستیک تعادل و انعطاف‌پذیری را بهبود می‌بخشد."}, {"id": 57, "ch": 3, "en": "Performance", "fa": "اجرا / عملکرد", "pr": "پرفورمنس", "ex": "Good sleep improves athletic performance.", "exFa": "خواب خوب عملکرد ورزشی را بهبود می‌بخشد."}, {"id": 58, "ch": 3, "en": "Management", "fa": "مدیریت", "pr": "منیجمنت", "ex": "Sports management plans big tournaments.", "exFa": "مدیریت ورزشی مسابقات بزرگ را برنامه‌ریزی می‌کند."}, {"id": 59, "ch": 3, "en": "Athletic games", "fa": "بازی‌های ورزشی", "pr": "اتلتیک گیمز", "ex": "Students enjoy team athletic games.", "exFa": "دانش‌آموزان از بازی‌های ورزشی تیمی لذت می‌برند."}, {"id": 60, "ch": 3, "en": "Encompass", "fa": "دربر گرفتن / شامل شدن", "pr": "اینکامپس", "ex": "PE courses encompass many sport sciences.", "exFa": "دوره‌های تربیت بدنی بسیاری از علوم ورزشی را دربر می‌گیرند."}, {"id": 61, "ch": 3, "en": "Biomechanics", "fa": "بیومکانیک", "pr": "بیومکانیکس", "ex": "Biomechanics studies how the body moves.", "exFa": "بیومکانیک نحوه حرکت بدن را بررسی می‌کند."}, {"id": 62, "ch": 3, "en": "Kinesiology", "fa": "حرکت‌شناسی", "pr": "کینزیولوژی", "ex": "Kinesiology is the science of human movement.", "exFa": "حرکت‌شناسی علم حرکت انسان است."}, {"id": 63, "ch": 3, "en": "Measurement", "fa": "اندازه‌گیری", "pr": "مژرمنت", "ex": "Measurement checks your jump height.", "exFa": "اندازه‌گیری ارتفاع پرش شما را بررسی می‌کند."}, {"id": 64, "ch": 3, "en": "Evaluation", "fa": "ارزشیابی", "pr": "اویلیوئیشن", "ex": "Teachers do evaluation at the end of term.", "exFa": "معلمان در پایان ترم ارزشیابی انجام می‌دهند."}, {"id": 65, "ch": 3, "en": "Physical Therapy", "fa": "فیزیوتراپی", "pr": "فیزیکال تراپی", "ex": "Physical therapy helps injured knees recover.", "exFa": "فیزیوتراپی به بهبود زانوهای آسیب‌دیده کمک می‌کند."}, {"id": 66, "ch": 3, "en": "Research", "fa": "پژوهش / تحقیق", "pr": "ریسرچ", "ex": "Sport research finds better training methods.", "exFa": "پژوهش ورزشی روش‌های تمرینی بهتری پیدا می‌کند."}, {"id": 67, "ch": 3, "en": "Sport Psychology", "fa": "روان‌شناسی ورزشی", "pr": "اسپورت سایکولوژی", "ex": "Sport psychology helps players stay calm.", "exFa": "روان‌شناسی ورزشی به بازیکنان کمک می‌کند آرام بمانند."}, {"id": 68, "ch": 3, "en": "Sociology in Sports", "fa": "جامعه‌شناسی ورزشی", "pr": "سوشیولوژی این اسپورتس", "ex": "Sociology in sports studies fans and teams.", "exFa": "جامعه‌شناسی ورزشی هواداران و تیم‌ها را بررسی می‌کند."}, {"id": 69, "ch": 3, "en": "Administration", "fa": "مدیریت اداری", "pr": "ادمینیستریشن", "ex": "Club administration handles player registration.", "exFa": "مدیریت اداری باشگاه ثبت‌نام بازیکنان را انجام می‌دهد."}, {"id": 70, "ch": 3, "en": "Sports Medicine", "fa": "پزشکی ورزشی", "pr": "اسپورتس مدیسین", "ex": "Sports medicine prevents and treats injuries.", "exFa": "پزشکی ورزشی از آسیب‌ها پیشگیری و آن‌ها را درمان می‌کند."}, {"id": 71, "ch": 3, "en": "Fitness", "fa": "آمادگی جسمانی / تناسب", "pr": "فیتنس", "ex": "Running improves your overall fitness.", "exFa": "دویدن آمادگی جسمانی کلی شما را بهبود می‌بخشد."}, {"id": 72, "ch": 3, "en": "Injury", "fa": "آسیب ورزشی", "pr": "اینجری", "ex": "Warming up lowers the risk of injury.", "exFa": "گرم کردن خطر آسیب ورزشی را کاهش می‌دهد."}, {"id": 73, "ch": 3, "en": "Coaching", "fa": "مربیگری", "pr": "کوچینگ", "ex": "Coaching requires patience and knowledge.", "exFa": "مربیگری نیازمند صبر و دانش است."}, {"id": 74, "ch": 3, "en": "Teaching", "fa": "معلمی / آموزش", "pr": "تیچینگ", "ex": "PE teaching inspires young students.", "exFa": "آموزش تربیت بدنی به دانش‌آموزان جوان انگیزه می‌دهد."}, {"id": 75, "ch": 3, "en": "Career", "fa": "حرفه / شغل", "pr": "کریر", "ex": "You can build a great career in sports.", "exFa": "می‌توانید حرفه عالی در ورزش بسازید."}, {"id": 76, "ch": 3, "en": "Nutrition", "fa": "تغذیه", "pr": "نوتریشن", "ex": "Proper nutrition gives energy to athletes.", "exFa": "تغذیه مناسب به ورزشکاران انرژی می‌دهد."}, {"id": 77, "ch": 3, "en": "Recreation", "fa": "تفریح / اوقات فراغت", "pr": "رکریشن", "ex": "Hiking is a healthy outdoor recreation.", "exFa": "کوهپیمایی یک تفریح سالم در فضای باز است."}, {"id": 78, "ch": 4, "en": "Physical Fitness", "fa": "آمادگی جسمانی", "pr": "فیزیکال فیتنس", "ex": "Physical fitness helps you work without getting tired.", "exFa": "آمادگی جسمانی به شما کمک می‌کند بدون خستگی کار کنید."}, {"id": 79, "ch": 4, "en": "Ability", "fa": "توانایی", "pr": "ابیلیتی", "ex": "Speed is an important ability in football.", "exFa": "سرعت یک توانایی مهم در فوتبال است."}, {"id": 80, "ch": 4, "en": "Carry out tasks", "fa": "انجام وظایف", "pr": "کری اوت تسکس", "ex": "Fit people carry out tasks easily.", "exFa": "افراد آماده وظایف را به راحتی انجام می‌دهند."}, {"id": 81, "ch": 4, "en": "Fatigue", "fa": "خستگی", "pr": "فاتیگ", "ex": "Good endurance delays muscle fatigue.", "exFa": "استقامت خوب خستگی عضلانی را به تأخیر می‌اندازد."}, {"id": 82, "ch": 4, "en": "Components", "fa": "مؤلفه‌ها / اجزا", "pr": "کامپوننتس", "ex": "Physical fitness has five main components.", "exFa": "آمادگی جسمانی پنج مؤلفه اصلی دارد."}, {"id": 83, "ch": 4, "en": "Cardiorespiratory endurance", "fa": "استقامت قلبی-تنفسی", "pr": "کاردیورسپیراتوری اندورنس", "ex": "Swimming builds cardiorespiratory endurance.", "exFa": "شنا استقامت قلبی-تنفسی را تقویت می‌کند."}, {"id": 84, "ch": 4, "en": "Muscle strength", "fa": "قدرت عضلانی", "pr": "ماسل استرنگث", "ex": "Lifting weights increases muscle strength.", "exFa": "وزنه‌برداری قدرت عضلانی را افزایش می‌دهد."}, {"id": 85, "ch": 4, "en": "Muscle endurance", "fa": "استقامت عضلانی", "pr": "ماسل اندورنس", "ex": "Doing many push-ups tests muscle endurance.", "exFa": "انجام شنای سوئدی زیاد استقامت عضلانی را می‌سنجد."}, {"id": 86, "ch": 4, "en": "Flexibility", "fa": "انعطاف‌پذیری", "pr": "فلکسی‌بیلیتی", "ex": "Daily stretching improves your flexibility.", "exFa": "کشش روزانه انعطاف‌پذیری شما را بهتر می‌کند."}, {"id": 87, "ch": 4, "en": "Body composition", "fa": "ترکیب بدنی", "pr": "بادی کامپوزیشن", "ex": "Healthy diet improves body composition.", "exFa": "رژیم سالم ترکیب بدنی را بهبود می‌بخشد."}, {"id": 88, "ch": 4, "en": "Healthy lifestyle", "fa": "سبک زندگی سالم", "pr": "هلثی لایف استایل", "ex": "Sleep and exercise create a healthy lifestyle.", "exFa": "خواب و ورزش سبک زندگی سالم می‌سازند."}, {"id": 89, "ch": 4, "en": "Inclusion", "fa": "گنجاندن / شمول", "pr": "اینکلوژن", "ex": "Inclusion of sports in school helps students.", "exFa": "گنجاندن ورزش در مدرسه به دانش‌آموزان کمک می‌کند."}, {"id": 90, "ch": 4, "en": "Regular fitness activity", "fa": "فعالیت منظم ورزشی", "pr": "رگیولر فیتنس اکتیویتی", "ex": "Regular fitness activity keeps your heart strong.", "exFa": "فعالیت منظم ورزشی قلب شما را قوی نگه می‌دارد."}, {"id": 91, "ch": 4, "en": "Maintain fitness", "fa": "حفظ تناسب اندام", "pr": "منتین فیتنس", "ex": "Exercise three times a week to maintain fitness.", "exFa": "برای حفظ تناسب اندام هفته‌ای سه بار ورزش کنید."}, {"id": 92, "ch": 4, "en": "Muscular strength", "fa": "قدرت عضلانی", "pr": "ماسکیولار استرنگث", "ex": "Muscular strength helps you jump higher.", "exFa": "قدرت عضلانی به شما کمک می‌کند بالاتر بپرید."}, {"id": 93, "ch": 4, "en": "Cardiovascular health", "fa": "سلامت قلبی-عروقی", "pr": "کاردیووسکیولار هلث", "ex": "Walking daily supports cardiovascular health.", "exFa": "پیاده‌روی روزانه از سلامت قلبی-عروقی حمایت می‌کند."}, {"id": 94, "ch": 5, "en": "Well-being", "fa": "تندرستی / بهزیستی", "pr": "ول‌بی‌اینگ", "ex": "PE is important for student well-being.", "exFa": "تربیت بدنی برای تندرستی دانش‌آموزان مهم است."}, {"id": 95, "ch": 5, "en": "Capabilities", "fa": "قابلیت‌ها / توانمندی‌ها", "pr": "کیپابیلیتیز", "ex": "Sports develop physical and social capabilities.", "exFa": "ورزش قابلیت‌های جسمی و اجتماعی را رشد می‌دهد."}, {"id": 96, "ch": 5, "en": "Attributes", "fa": "ویژگی‌ها / صفات", "pr": "اتریبیوتس", "ex": "Teamwork and honesty are positive attributes.", "exFa": "کار تیمی و صداقت ویژگی‌های مثبتی هستند."}, {"id": 97, "ch": 5, "en": "Emotional", "fa": "عاطفی / هیجانی", "pr": "ایموشنال", "ex": "Exercise supports mental and emotional health.", "exFa": "ورزش از سلامت ذهنی و عاطفی حمایت می‌کند."}, {"id": 98, "ch": 5, "en": "Benefits", "fa": "مزایا / فواید", "pr": "بنفیتس", "ex": "Regular exercise has many health benefits.", "exFa": "ورزش منظم فواید سلامتی زیادی دارد."}, {"id": 99, "ch": 5, "en": "Improved", "fa": "بهبود یافته", "pr": "ایمپروود", "ex": "She showed improved speed this month.", "exFa": "او این ماه سرعت بهبود یافته‌ای نشان داد."}, {"id": 100, "ch": 5, "en": "Motor skills", "fa": "مهارت‌های حرکتی", "pr": "موتور اسکیلز", "ex": "Kids build motor skills through active play.", "exFa": "کودکان مهارت‌های حرکتی را از طریق بازی فعال می‌سازند."}, {"id": 101, "ch": 5, "en": "Healthful", "fa": "سلامت‌بخش / سودمند", "pr": "هلث‌فول", "ex": "PE provides healthful physical activity.", "exFa": "تربیت بدنی فعالیت بدنی سلامت‌بخش فراهم می‌کند."}, {"id": 102, "ch": 5, "en": "Self-discipline", "fa": "خودانضباطی", "pr": "سلف دیسیپلین", "ex": "Training every day teaches self-discipline.", "exFa": "تمرین هر روزه خودانضباطی را آموزش می‌دهد."}, {"id": 103, "ch": 5, "en": "Facilitates", "fa": "تسهیل می‌کند", "pr": "فاسیلیتیتس", "ex": "A good coach facilitates learning.", "exFa": "یک مربی خوب یادگیری را تسهیل می‌کند."}, {"id": 104, "ch": 5, "en": "Development of responsibility", "fa": "توسعه مسئولیت‌پذیری", "pr": "دولاپمنت آو ریسپانسی‌بیلیتی", "ex": "Team sports aid development of responsibility.", "exFa": "ورزش‌های تیمی به توسعه مسئولیت‌پذیری کمک می‌کنند."}, {"id": 105, "ch": 5, "en": "Health", "fa": "سلامت / تندرستی", "pr": "هلث", "ex": "Good health is our greatest wealth.", "exFa": "سلامت خوب بزرگ‌ترین ثروت ماست."}, {"id": 106, "ch": 5, "en": "Obesity", "fa": "چاقی مفرط", "pr": "اوبیسیتی", "ex": "Lack of activity can lead to obesity.", "exFa": "کم‌تحرکی می‌تواند منجر به چاقی مفرط شود."}, {"id": 107, "ch": 5, "en": "Obese", "fa": "چاق", "pr": "اوبیس", "ex": "Exercise helps prevent children from becoming obese.", "exFa": "ورزش از چاق شدن کودکان جلوگیری می‌کند."}, {"id": 108, "ch": 5, "en": "Adolescents", "fa": "نوجوانان", "pr": "ادولسنتس", "ex": "Adolescents need one hour of activity daily.", "exFa": "نوجوانان روزانه به یک ساعت فعالیت نیاز دارند."}, {"id": 109, "ch": 5, "en": "Lack of activity", "fa": "کم‌تحرکی / فقدان فعالیت", "pr": "لک آو اکتیویتی", "ex": "Lack of activity weakens the muscles.", "exFa": "کم‌تحرکی عضلات را ضعیف می‌کند."}, {"id": 110, "ch": 5, "en": "Diet", "fa": "رژیم غذایی", "pr": "دایت", "ex": "A balanced diet supports athlete growth.", "exFa": "یک رژیم غذایی متعادل از رشد ورزشکار حمایت می‌کند."}, {"id": 111, "ch": 5, "en": "Overweight", "fa": "دارای اضافه‌وزن", "pr": "اوور‌ویت", "ex": "Healthy habits help overweight teens.", "exFa": "عادت‌های سالم به نوجوانان دارای اضافه‌وزن کمک می‌کند."}, {"id": 112, "ch": 5, "en": "BMI (Body Mass Index)", "fa": "شاخص توده بدنی", "pr": "بی‌ام‌آی", "ex": "Doctors check BMI to measure healthy weight.", "exFa": "پزشکان برای سنجش وزن سالم BMI را بررسی می‌کنند."}, {"id": 113, "ch": 5, "en": "Quality Physical Education", "fa": "تربیت بدنی با کیفیت", "pr": "کوالیتی فیزیکال اجوکیشن", "ex": "Quality physical education improves youth lifestyle.", "exFa": "تربیت بدنی با کیفیت سبک زندگی جوانان را بهبود می‌بخشد."}, {"id": 114, "ch": 5, "en": "Programs", "fa": "برنامه‌ها", "pr": "پروگرمز", "ex": "Schools offer great sports programs.", "exFa": "مدارس برنامه‌های ورزشی عالی ارائه می‌دهند."}, {"id": 115, "ch": 5, "en": "Lifestyle", "fa": "سبک زندگی", "pr": "لایف استایل", "ex": "An active lifestyle keeps you energetic.", "exFa": "سبک زندگی فعال شما را پرانرژی نگه می‌دارد."}, {"id": 116, "ch": 5, "en": "Young people", "fa": "جوانان", "pr": "یانگ پیپل", "ex": "Sports guide young people to success.", "exFa": "ورزش جوانان را به سوی موفقیت هدایت می‌کند."}, {"id": 117, "ch": 5, "en": "Provide structure", "fa": "ایجاد ساختار / چارچوب", "pr": "پرواید استراکچر", "ex": "Good PE programs provide structure for students.", "exFa": "برنامه‌های خوب تربیت بدنی برای دانش‌آموزان ساختار ایجاد می‌کنند."}, {"id": 118, "ch": 5, "en": "Positive choices", "fa": "انتخاب‌های مثبت", "pr": "پوزیتیو چویسز", "ex": "Make positive choices about food and sport.", "exFa": "درباره غذا و ورزش انتخاب‌های مثبت داشته باشید."}, {"id": 119, "ch": 5, "en": "Setting goals", "fa": "هدف‌گذاری", "pr": "ستینگ گولز", "ex": "Setting goals keeps athletes motivated.", "exFa": "هدف‌گذاری ورزشکاران را باانگیزه نگه می‌دارد."}, {"id": 120, "ch": 5, "en": "Reaching goals", "fa": "رسیدن به اهداف", "pr": "ریچینگ گولز", "ex": "Hard work leads to reaching goals.", "exFa": "تلاش سخت منجر به رسیدن به اهداف می‌شود."}, {"id": 121, "ch": 5, "en": "Physical Training (PT)", "fa": "آموزش و تمرین بدنی", "pr": "فیزیکال ترینینگ", "ex": "Physical training builds strength and stamina.", "exFa": "تمرین بدنی قدرت و استقامت می‌سازد."}, {"id": 122, "ch": 5, "en": "Psychomotor learning", "fa": "یادگیری روانی-حرکتی", "pr": "سایکوموتور لرنینگ", "ex": "PE encourages psychomotor learning in schools.", "exFa": "تربیت بدنی یادگیری روانی-حرکتی را در مدارس تشویق می‌کند."}, {"id": 123, "ch": 5, "en": "Movement exploration", "fa": "کاوش حرکتی", "pr": "موومنت اکسپلوریشن", "ex": "Kids learn balance through movement exploration.", "exFa": "کودکان تعادل را از طریق کاوش حرکتی می‌آموزند."}, {"id": 124, "ch": 6, "en": "Pupils", "fa": "دانش‌آموزان", "pr": "پیوپلز", "ex": "Pupils enjoy playing games in the yard.", "exFa": "دانش‌آموزان از بازی در حیاط لذت می‌برند."}, {"id": 125, "ch": 6, "en": "Primary school", "fa": "دبستان / ابتدایی", "pr": "پرایمری اسکول", "ex": "PE starts in primary school.", "exFa": "تربیت بدنی از دبستان شروع می‌شود."}, {"id": 126, "ch": 6, "en": "Secondary school", "fa": "دبیرستان / متوسطه", "pr": "سکندری اسکول", "ex": "Secondary school students play team sports.", "exFa": "دانش‌آموزان دبیرستان ورزش‌های تیمی بازی می‌کنند."}, {"id": 127, "ch": 6, "en": "Required", "fa": "الزامی / مورد نیاز", "pr": "ریکوایرد", "ex": "Two hours of PE are required each week.", "exFa": "دو ساعت تربیت بدنی در هفته الزامی است."}, {"id": 128, "ch": 6, "en": "Examination periods", "fa": "دوران امتحانات", "pr": "اگزمینیشن پریودز", "ex": "Sports classes pause during examination periods.", "exFa": "کلاس‌های ورزش در دوران امتحانات متوقف می‌شوند."}, {"id": 129, "ch": 6, "en": "Football", "fa": "فوتبال", "pr": "فوتبال", "ex": "Football is the most popular sport in school.", "exFa": "فوتبال محبوب‌ترین ورزش در مدرسه است."}, {"id": 130, "ch": 6, "en": "Badminton", "fa": "بدمینتون", "pr": "بدمینتون", "ex": "Badminton is very fast and fun.", "exFa": "بدمینتون بسیار سریع و سرگرم‌کننده است."}, {"id": 131, "ch": 6, "en": "Basketball", "fa": "بسکتبال", "pr": "بسکتبال", "ex": "Our school has a strong basketball team.", "exFa": "مدرسه ما تیم بسکتبال قدرتمندی دارد."}, {"id": 132, "ch": 6, "en": "Private schools", "fa": "مدارس خصوصی", "pr": "پرایویت اسکولز", "ex": "Some private schools offer tennis and golf.", "exFa": "برخی مدارس خصوصی تنیس و گلف ارائه می‌دهند."}, {"id": 133, "ch": 6, "en": "Golf", "fa": "گلف", "pr": "گلف", "ex": "Golf requires focus and accuracy.", "exFa": "گلف به تمرکز و دقت نیاز دارد."}, {"id": 134, "ch": 6, "en": "Tennis", "fa": "تنیس", "pr": "تنیس", "ex": "She plays tennis every weekend.", "exFa": "او هر آخر هفته تنیس بازی می‌کند."}, {"id": 135, "ch": 6, "en": "Shooting", "fa": "تیراندازی", "pr": "شوتینگ", "ex": "Shooting is an Olympic precision sport.", "exFa": "تیراندازی یک ورزش دقتی المپیکی است."}, {"id": 136, "ch": 6, "en": "Squash", "fa": "اسکواش", "pr": "اسکواش", "ex": "Squash is played inside a four-walled court.", "exFa": "اسکواش در زمین چهاردیواره بازی می‌شود."}, {"id": 137, "ch": 6, "en": "Fitness tests", "fa": "آزمون‌های آمادگی جسمانی", "pr": "فیتنس تستس", "ex": "Students take fitness tests twice a year.", "exFa": "دانش‌آموزان سالی دو بار آزمون آمادگی جسمانی می‌دهند."}, {"id": 138, "ch": 6, "en": "Pull-ups", "fa": "بارفیکس", "pr": "پول‌آپس", "ex": "Pull-ups measure upper body strength.", "exFa": "بارفیکس قدرت بالاتنه را می‌سنجد."}, {"id": 139, "ch": 6, "en": "Inclined pull-ups", "fa": "بارفیکس شیبدار", "pr": "اینکلایند پول‌آپس", "ex": "Girls often perform inclined pull-ups in tests.", "exFa": "دختران اغلب در آزمون‌ها بارفیکس شیبدار انجام می‌دهند."}, {"id": 140, "ch": 6, "en": "Standing broad jump", "fa": "پرش جفت ایستاده", "pr": "استندینگ براد جامپ", "ex": "Standing broad jump tests leg power.", "exFa": "پرش جفت ایستاده توان پاها را می‌سنجد."}, {"id": 141, "ch": 6, "en": "Sit-ups", "fa": "دراز و نشست", "pr": "سیت‌آپس", "ex": "Do twenty sit-ups to strengthen your core.", "exFa": "برای تقویت میان‌تنه بیست دراز و نشست انجام دهید."}, {"id": 142, "ch": 6, "en": "Sit-and-reach", "fa": "آزمون انعطاف (خم به جلو)", "pr": "سیت اند ریچ", "ex": "The sit-and-reach test measures flexibility.", "exFa": "آزمون خم به جلو انعطاف‌پذیری را می‌سنجد."}, {"id": 143, "ch": 6, "en": "Graded", "fa": "نمره‌دهی شده", "pr": "گریدد", "ex": "Students are graded by gold, silver, or bronze.", "exFa": "دانش‌آموزان با طلا، نقره یا برنز نمره‌دهی می‌شوند."}, {"id": 144, "ch": 6, "en": "Gold", "fa": "طلا", "pr": "گلد", "ex": "He won a gold grade in the fitness test.", "exFa": "او در آزمون آمادگی جسمانی رتبه طلا گرفت."}, {"id": 145, "ch": 6, "en": "Silver", "fa": "نقره", "pr": "سیلور", "ex": "She earned a silver medal in running.", "exFa": "او در دویدن مدال نقره کسب کرد."}, {"id": 146, "ch": 6, "en": "Bronze", "fa": "برنز", "pr": "برنز", "ex": "Third place receives a bronze medal.", "exFa": "نفر سوم مدال برنز دریافت می‌کند."}, {"id": 147, "ch": 6, "en": "Fail", "fa": "مردودی / ناموفق", "pr": "فیل", "ex": "Train well so you do not fail the test.", "exFa": "خوب تمرین کن تا در آزمون مردود نشوی."}, {"id": 148, "ch": 6, "en": "Expected", "fa": "انتظار می‌رود", "pr": "اکسپکتد", "ex": "Pupils are expected to wear sports shoes.", "exFa": "از دانش‌آموزان انتظار می‌رود کفش ورزشی بپوشند."}, {"id": 149, "ch": 6, "en": "Periods", "fa": "جلسات / زنگ‌ها", "pr": "پریودز", "ex": "We have two PE periods every week.", "exFa": "ما هر هفته دو زنگ تربیت بدنی داریم."}, {"id": 150, "ch": 6, "en": "Throughout the year", "fa": "در طول سال", "pr": "تروآوت د اییر", "ex": "Stay active throughout the year.", "exFa": "در طول سال فعال بمانید."}, {"id": 151, "ch": 6, "en": "Sepak takraw", "fa": "سپک تاکرا", "pr": "سپک تاکرا", "ex": "Sepak takraw is popular in Malaysia.", "exFa": "سپک تاکرا در مالزی محبوب است."}, {"id": 152, "ch": 6, "en": "Netball", "fa": "نت بال", "pr": "نت بال", "ex": "Netball is a fast team ball game.", "exFa": "نت بال یک بازی توپی تیمی سریع است."}, {"id": 153, "ch": 6, "en": "Available", "fa": "در دسترس", "pr": "اویلابل", "ex": "Clean water must be available in the gym.", "exFa": "آب تمیز باید در سالن ورزشی در دسترس باشد."}, {"id": 154, "ch": 6, "en": "Sports equipment", "fa": "تجهیزات ورزشی", "pr": "اسپورتس ایکیپمنت", "ex": "Keep the sports equipment in the storage room.", "exFa": "تجهیزات ورزشی را در انبار نگه دارید."}, {"id": 155, "ch": 6, "en": "Authorization", "fa": "مجوز / اجازه", "pr": "آثورایزیشن", "ex": "Bring your ball with the teacher's authorization.", "exFa": "توپ خود را با مجوز معلم بیاورید."}, {"id": 156, "ch": 6, "en": "Teacher", "fa": "معلم", "pr": "تیچر", "ex": "Our PE teacher explains every move clearly.", "exFa": "معلم تربیت بدنی ما هر حرکت را واضح توضیح می‌دهد."}, {"id": 157, "ch": 6, "en": "Mandatory", "fa": "اجباری", "pr": "مندیتوری", "ex": "In the Philippines, PE is mandatory for all years.", "exFa": "در فیلیپین تربیت بدنی برای تمام مقاطع اجباری است."}, {"id": 158, "ch": 6, "en": "All years", "fa": "تمام مقاطع / سال‌ها", "pr": "ال اییرز", "ex": "Sports classes continue for all years.", "exFa": "کلاس‌های ورزش در تمام مقاطع ادامه دارند."}, {"id": 159, "ch": 6, "en": "Integrated", "fa": "ادغام شده", "pr": "اینتگریتید", "ex": "Some schools integrated martial arts into PE.", "exFa": "برخی مدارس هنرهای رزمی را در تربیت بدنی ادغام کرده‌اند."}, {"id": 160, "ch": 6, "en": "Martial arts", "fa": "هنرهای رزمی", "pr": "مارشال آرتس", "ex": "Martial arts teach discipline and respect.", "exFa": "هنرهای رزمی انضباط و احترام را آموزش می‌دهند."}, {"id": 161, "ch": 6, "en": "Curriculum", "fa": "برنامه درسی", "pr": "کریکیولوم", "ex": "PE is a key part of the school curriculum.", "exFa": "تربیت بدنی بخش کلیدی برنامه درسی مدرسه است."}, {"id": 162, "ch": 7, "en": "Government schools", "fa": "مدارس دولتی", "pr": "گاورنمنت اسکولز", "ex": "PE is important in Australian government schools.", "exFa": "تربیت بدنی در مدارس دولتی استرالیا مهم است."}, {"id": 163, "ch": 7, "en": "Policy", "fa": "سیاست / خط‌مشی", "pr": "پالسی", "ex": "The school has a clear health policy.", "exFa": "مدرسه یک خط‌مشی سلامتی مشخص دارد."}, {"id": 164, "ch": 7, "en": "Outlined", "fa": "تشریح شده", "pr": "آوتلایند", "ex": "The rules were outlined by the ministry.", "exFa": "قوانین توسط وزارتخانه تشریح شده است."}, {"id": 165, "ch": 7, "en": "Minister", "fa": "وزیر", "pr": "مینیستر", "ex": "The Minister of Education supports school sports.", "exFa": "وزیر آموزش از ورزش مدارس حمایت می‌کند."}, {"id": 166, "ch": 7, "en": "Educational Services", "fa": "خدمات آموزشی", "pr": "اجوکیشنال سرویسز", "ex": "Educational services improve school gyms.", "exFa": "خدمات آموزشی سالن‌های مدارس را بهبود می‌بخشند."}, {"id": 167, "ch": 7, "en": "Grade one curriculum", "fa": "برنامه درسی پایه اول", "pr": "گرید وان کریکیولوم", "ex": "Daily activity is in Canada's grade one curriculum.", "exFa": "فعالیت روزانه در برنامه درسی پایه اول کاناداست."}, {"id": 168, "ch": 7, "en": "Participate", "fa": "شرکت کردن", "pr": "پارتیسیپیت", "ex": "All students must participate in class games.", "exFa": "همه دانش‌آموزان باید در بازی‌های کلاسی شرکت کنند."}, {"id": 169, "ch": 7, "en": "Physical activity", "fa": "فعالیت بدنی", "pr": "فیزیکال اکتیویتی", "ex": "Daily physical activity boosts your mood.", "exFa": "فعالیت بدنی روزانه روحیه شما را تقویت می‌کند."}, {"id": 170, "ch": 7, "en": "Daily", "fa": "روزانه", "pr": "دیلی", "ex": "Take a daily walk for better health.", "exFa": "برای سلامت بهتر پیاده‌روی روزانه داشته باشید."}, {"id": 171, "ch": 7, "en": "Responsible", "fa": "مسئول", "pr": "ریسپانسیبل", "ex": "The teacher is responsible for planning DPA.", "exFa": "معلم مسئول برنامه‌ریزی فعالیت بدنی روزانه است."}, {"id": 172, "ch": 7, "en": "Planning", "fa": "برنامه‌ریزی", "pr": "پلنینگ", "ex": "Good planning makes training sessions effective.", "exFa": "برنامه‌ریزی خوب جلسات تمرین را مؤثر می‌کند."}, {"id": 173, "ch": 7, "en": "Daily Physical Activity (DPA)", "fa": "فعالیت بدنی روزانه", "pr": "دیلی فیزیکال اکتیویتی", "ex": "DPA lasts thirty minutes every school day.", "exFa": "فعالیت بدنی روزانه هر روز مدرسه ۳۰ دقیقه طول می‌کشد."}, {"id": 174, "ch": 7, "en": "Mild to moderate", "fa": "ملایم تا متوسط", "pr": "مایلد تو مادرت", "ex": "Brisk walking is a mild to moderate exercise.", "exFa": "پیاده‌روی تند یک تمرین ملایم تا متوسط است."}, {"id": 175, "ch": 7, "en": "Knowledgeable", "fa": "آگاه / مطلع", "pr": "نالجبل", "ex": "Students should be knowledgeable about health.", "exFa": "دانش‌آموزان باید درباره سلامت آگاه باشند."}, {"id": 176, "ch": 7, "en": "Healthy living", "fa": "زندگی سالم", "pr": "هلثی لیوینگ", "ex": "Healthy living includes good food and sport.", "exFa": "زندگی سالم شامل غذای خوب و ورزش است."}, {"id": 177, "ch": 7, "en": "Describe", "fa": "توصیف کردن", "pr": "دسکرایب", "ex": "Can you describe the benefits of running?", "exFa": "آیا می‌توانید فواید دویدن را توصیف کنید؟"}, {"id": 178, "ch": 7, "en": "Benefits of regular exercise", "fa": "فواید ورزش منظم", "pr": "بنفیتس آو رگیولر اکسرسایز", "ex": "Learn the benefits of regular exercise.", "exFa": "فواید ورزش منظم را یاد بگیرید."}, {"id": 179, "ch": 7, "en": "Identify", "fa": "شناسایی کردن", "pr": "آیدنتیفای", "ex": "Identify healthy choices in your daily life.", "exFa": "انتخاب‌های سالم را در زندگی روزمره شناسایی کنید."}, {"id": 180, "ch": 7, "en": "Healthy choices", "fa": "انتخاب‌های سالم", "pr": "هلثی چویسز", "ex": "Drinking water is one of the best healthy choices.", "exFa": "نوشیدن آب یکی از بهترین انتخاب‌های سالم است."}, {"id": 181, "ch": 7, "en": "Physically active", "fa": "فعال از نظر جسمانی", "pr": "فیزیکلی اکتیو", "ex": "Stay physically active to feel strong.", "exFa": "برای احساس قدرت از نظر جسمانی فعال بمانید."}, {"id": 182, "ch": 7, "en": "Healthy food", "fa": "غذای سالم", "pr": "هلثی فود", "ex": "Fruits and vegetables are healthy food.", "exFa": "میوه‌ها و سبزیجات غذای سالم هستند."}, {"id": 183, "ch": 8, "en": "Optionally", "fa": "به‌صورت اختیاری", "pr": "آپشنالی", "ex": "Young kids in Portugal can optionally join PE.", "exFa": "کودکان در پرتغال می‌توانند به‌صورت اختیاری در تربیت بدنی شرکت کنند."}, {"id": 184, "ch": 8, "en": "Join", "fa": "پیوستن / عضو شدن", "pr": "جوین", "ex": "You can join our school volleyball club.", "exFa": "می‌توانید به باشگاه والیبال مدرسه ما بپیوندید."}, {"id": 185, "ch": 8, "en": "Extra-curricular activity", "fa": "فعالیت فوق‌برنامه", "pr": "اکسترا کریکیولر اکتیویتی", "ex": "Chess and sports are extra-curricular activities.", "exFa": "شطرنج و ورزش فعالیت‌های فوق‌برنامه هستند."}, {"id": 186, "ch": 8, "en": "Middle school", "fa": "متوسطه اول", "pr": "میدل اسکول", "ex": "PE is required in middle school.", "exFa": "تربیت بدنی در متوسطه اول الزامی است."}, {"id": 187, "ch": 8, "en": "Must participate", "fa": "باید شرکت کنند", "pr": "مست پارتیسیپیت", "ex": "Pupils must participate two hours per week.", "exFa": "دانش‌آموزان باید دو ساعت در هفته شرکت کنند."}, {"id": 188, "ch": 8, "en": "Government supported", "fa": "مورد حمایت دولت", "pr": "گاورنمنت ساپورتد", "ex": "PE in England is a government supported requirement.", "exFa": "تربیت بدنی در انگلستان الزامی مورد حمایت دولت است."}, {"id": 189, "ch": 8, "en": "Requirement", "fa": "الزام / پیش‌نیاز", "pr": "ریکوایرمنت", "ex": "Two hours of PE is a minimum requirement.", "exFa": "دو ساعت تربیت بدنی حداقل الزام است."}, {"id": 190, "ch": 8, "en": "Minimum", "fa": "حداقل", "pr": "مینیموم", "ex": "Exercise for a minimum of twenty minutes.", "exFa": "حداقل بیست دقیقه ورزش کنید."}, {"id": 191, "ch": 8, "en": "Quality", "fa": "کیفیت", "pr": "کوالیتی", "ex": "Focus on the quality of your movement.", "exFa": "بر کیفیت حرکت خود تمرکز کنید."}, {"id": 192, "ch": 8, "en": "Universities", "fa": "دانشگاه‌ها", "pr": "یونیورسیتیز", "ex": "Universities in Poland offer PE classes.", "exFa": "دانشگاه‌ها در لهستان کلاس تربیت بدنی ارائه می‌دهند."}, {"id": 193, "ch": 8, "en": "Organise", "fa": "سازماندهی کردن", "pr": "ارگنایز", "ex": "Coaches organise friendly matches every month.", "exFa": "مربیان هر ماه مسابقات دوستانه سازماندهی می‌کنند."}, {"id": 194, "ch": 8, "en": "Undergraduate courses", "fa": "دوره‌های کارشناسی", "pr": "آندرگرجویت کورسز", "ex": "Polish students take PE in undergraduate courses.", "exFa": "دانشجویان لهستانی در دوره‌های کارشناسی تربیت بدنی می‌گذرانند."}, {"id": 195, "ch": 9, "en": "Modern Era", "fa": "عصر مدرن", "pr": "مادرن ایرا", "ex": "PE is vital in this modern era.", "exFa": "تربیت بدنی در این عصر مدرن حیاتی است."}, {"id": 196, "ch": 9, "en": "Important", "fa": "مهم", "pr": "ایمپورتنت", "ex": "Teamwork is very important in basketball.", "exFa": "کار تیمی در بسکتبال بسیار مهم است."}, {"id": 197, "ch": 9, "en": "Reasons", "fa": "دلایل", "pr": "ریزِنز", "ex": "There are nine reasons why PE matters.", "exFa": "نه دلیل وجود دارد که چرا تربیت بدنی مهم است."}, {"id": 198, "ch": 9, "en": "Considers", "fa": "در نظر می‌گیرد", "pr": "کانسیدرز", "ex": "A teacher considers the child full of potential.", "exFa": "معلم کودک را سرشار از استعداد در نظر می‌گیرد."}, {"id": 199, "ch": 9, "en": "Storehouse", "fa": "مخزن / گنجینه", "pr": "استورهاوس", "ex": "A child is a storehouse of great qualities.", "exFa": "کودک مخزنی از ویژگی‌های عالی است."}, {"id": 200, "ch": 9, "en": "Mental qualities", "fa": "ویژگی‌های ذهنی", "pr": "منتال کوالیتیز", "ex": "Focus and calm are mental qualities.", "exFa": "تمرکز و آرامش ویژگی‌های ذهنی هستند."}, {"id": 201, "ch": 9, "en": "Social qualities", "fa": "ویژگی‌های اجتماعی", "pr": "سوشال کوالیتیز", "ex": "Sports build strong social qualities.", "exFa": "ورزش ویژگی‌های اجتماعی قوی می‌سازد."}, {"id": 202, "ch": 9, "en": "Physical qualities", "fa": "ویژگی‌های جسمی", "pr": "فیزیکال کوالیتیز", "ex": "Strength and speed are physical qualities.", "exFa": "قدرت و سرعت ویژگی‌های جسمی هستند."}, {"id": 203, "ch": 9, "en": "Organic system", "fa": "سیستم ارگانیک / اندامی", "pr": "ارگانیک سیستم", "ex": "Exercise develops the body's organic system.", "exFa": "تمرین سیستم ارگانیک بدن را رشد می‌دهد."}, {"id": 204, "ch": 9, "en": "Functioning", "fa": "عملکرد / کارکرد", "pr": "فانکشنینگ", "ex": "Activity improves heart and lung functioning.", "exFa": "فعالیت عملکرد قلب و ریه را بهبود می‌بخشد."}, {"id": 205, "ch": 9, "en": "Improve", "fa": "بهبود بخشیدن", "pr": "ایمپروو", "ex": "Practice daily to improve your skills.", "exFa": "برای بهبود مهارت‌هایتان روزانه تمرین کنید."}, {"id": 206, "ch": 9, "en": "Resist fatigue", "fa": "مقاومت در برابر خستگی", "pr": "رزیست فاتیگ", "ex": "Fit athletes can resist fatigue longer.", "exFa": "ورزشکاران آماده مدت بیشتری در برابر خستگی مقاومت می‌کنند."}, {"id": 207, "ch": 9, "en": "Remain active", "fa": "فعال ماندن", "pr": "ریمین اکتیو", "ex": "Remain active even on busy days.", "exFa": "حتی در روزهای شلوغ فعال بمانید."}, {"id": 208, "ch": 9, "en": "Intellectual qualities", "fa": "ویژگی‌های فکری", "pr": "اینتلکچوال کوالیتیز", "ex": "Sports games develop intellectual qualities.", "exFa": "بازی‌های ورزشی ویژگی‌های فکری را پرورش می‌دهند."}, {"id": 209, "ch": 9, "en": "Inherent", "fa": "ذاتی / نهفته", "pr": "اینهرنت", "ex": "PE wakes up inherent talents in children.", "exFa": "تربیت بدنی استعدادهای نهفته کودکان را بیدار می‌کند."}, {"id": 210, "ch": 9, "en": "Emotionally mature", "fa": "از نظر عاطفی بالغ", "pr": "ایموشنالی مچور", "ex": "Sports help children become emotionally mature.", "exFa": "ورزش به کودکان کمک می‌کند از نظر عاطفی بالغ شوند."}, {"id": 211, "ch": 9, "en": "Come into contact", "fa": "در تماس قرار گرفتن", "pr": "کام اینتو کانتکت", "ex": "Players come into contact with teammates.", "exFa": "بازیکنان با هم‌تیمی‌های خود در تماس قرار می‌گیرند."}, {"id": 212, "ch": 9, "en": "Work in groups", "fa": "کار گروهی کردن", "pr": "ورک این گروپس", "ex": "Students learn to work in groups.", "exFa": "دانش‌آموزان کار گروهی کردن را یاد می‌گیرند."}, {"id": 213, "ch": 9, "en": "Cooperation", "fa": "همکاری", "pr": "کوآپریشن", "ex": "Winning requires maximum cooperation.", "exFa": "برنده شدن نیازمند حداکثر همکاری است."}, {"id": 214, "ch": 9, "en": "Coordination", "fa": "هماهنگی", "pr": "کوآردینیشن", "ex": "Hand-eye coordination is key in volleyball.", "exFa": "هماهنگی دست و چشم در والیبال کلیدی است."}, {"id": 215, "ch": 9, "en": "Group efforts", "fa": "تلاش‌های گروهی", "pr": "گروپ افورتس", "ex": "Success comes from group efforts.", "exFa": "موفقیت از تلاش‌های گروهی به دست می‌آید."}, {"id": 216, "ch": 9, "en": "Loyalty", "fa": "وفاداری", "pr": "لویالتی", "ex": "Loyalty to the team builds unity.", "exFa": "وفاداری به تیم باعث اتحاد می‌شود."}, {"id": 217, "ch": 9, "en": "Strong ties", "fa": "پیوندهای قوی", "pr": "استرانگ تایز", "ex": "Teammates form strong ties of friendship.", "exFa": "هم‌تیمی‌ها پیوندهای قوی دوستی می‌سازند."}, {"id": 218, "ch": 9, "en": "Moral character", "fa": "شخصیت اخلاقی", "pr": "مورال کرکتر", "ex": "Fair play builds good moral character.", "exFa": "بازی جوانمردانه شخصیت اخلاقی خوب می‌سازد."}, {"id": 219, "ch": 9, "en": "Fundamental skills", "fa": "مهارت‌های بنیادی", "pr": "فاندامنتال اسکیلز", "ex": "Learn fundamental skills before tough drills.", "exFa": "قبل از تمرین‌های سخت مهارت‌های بنیادی را یاد بگیرید."}, {"id": 220, "ch": 9, "en": "Rules of the games", "fa": "قوانین بازی‌ها", "pr": "رولز آو د گیمز", "ex": "Every player must respect the rules of the games.", "exFa": "هر بازیکن باید به قوانین بازی‌ها احترام بگذارد."}, {"id": 221, "ch": 9, "en": "Disqualified", "fa": "اخراج / محروم از مسابقه", "pr": "دیسکوالیفاید", "ex": "Breaking major rules can get you disqualified.", "exFa": "نقض قوانین مهم می‌تواند باعث محرومیت شما شود."}, {"id": 222, "ch": 9, "en": "Muscular and nervous systems", "fa": "سیستم‌های عضلانی و عصبی", "pr": "ماسکیولار اند نروس سیستمز", "ex": "Keep your muscular and nervous systems fit.", "exFa": "سیستم‌های عضلانی و عصبی خود را آماده نگه دارید."}, {"id": 223, "ch": 9, "en": "Proper condition", "fa": "وضعیت مناسب", "pr": "پراپر کاندیشن", "ex": "Good habits keep the body in proper condition.", "exFa": "عادت‌های خوب بدن را در وضعیت مناسب نگه می‌دارند."}, {"id": 224, "ch": 9, "en": "Perform well", "fa": "عملکرد خوب داشتن", "pr": "پرفورم ول", "ex": "Play to perform well, not only to win.", "exFa": "برای عملکرد خوب بازی کن، نه فقط برای بردن."}, {"id": 225, "ch": 9, "en": "Conclusion", "fa": "نتیجه‌گیری", "pr": "کانکلوژن", "ex": "In conclusion, everyone needs physical activity.", "exFa": "در نتیجه‌گیری، همه به فعالیت بدنی نیاز دارند."}, {"id": 226, "ch": 10, "en": "Get more fit", "fa": "آماده‌تر شدن", "pr": "گت مور فیت", "ex": "What can I do to get more fit?", "exFa": "برای آماده‌تر شدن چه کاری می‌توانم انجام دهم؟"}, {"id": 227, "ch": 10, "en": "Regular", "fa": "منظم", "pr": "رگیولر", "ex": "Exercise should be a regular part of your day.", "exFa": "ورزش باید بخش منظمی از روز شما باشد."}, {"id": 228, "ch": 10, "en": "Keep moving", "fa": "به حرکت ادامه دهید", "pr": "کیپ مووینگ", "ex": "The most important tip is to keep moving.", "exFa": "مهم‌ترین نکته این است که به حرکت ادامه دهید."}, {"id": 229, "ch": 10, "en": "Brushing teeth", "fa": "مسواک زدن", "pr": "براشینگ تیث", "ex": "Exercise daily, just like brushing teeth.", "exFa": "مانند مسواک زدن، هر روز ورزش کنید."}, {"id": 230, "ch": 10, "en": "Eating", "fa": "غذا خوردن", "pr": "ایتینگ", "ex": "Healthy eating gives you workout energy.", "exFa": "غذا خوردن سالم به شما انرژی تمرین می‌دهد."}, {"id": 231, "ch": 10, "en": "Sleeping", "fa": "خوابیدن", "pr": "اسلیپینگ", "ex": "Sleeping well helps muscles recover.", "exFa": "خوب خوابیدن به ریکاوری عضلات کمک می‌کند."}, {"id": 232, "ch": 10, "en": "Gym class", "fa": "کلاس ورزش", "pr": "جیم کلاس", "ex": "I love playing games in gym class.", "exFa": "من عاشق بازی در کلاس ورزش هستم."}, {"id": 233, "ch": 10, "en": "Joining a sports team", "fa": "پیوستن به تیم ورزشی", "pr": "جوینینگ ا اسپورتس تیم", "ex": "Joining a sports team helps you make friends.", "exFa": "پیوستن به تیم ورزشی به شما کمک می‌کند دوست پیدا کنید."}, {"id": 234, "ch": 10, "en": "Working out on your own", "fa": "تمرین انفرادی", "pr": "ورکینگ اوت آن یور اون", "ex": "Running in the park is working out on your own.", "exFa": "دویدن در پارک نوعی تمرین انفرادی است."}, {"id": 235, "ch": 10, "en": "Tips", "fa": "نکات", "pr": "تیپس", "ex": "Follow these simple fitness tips.", "exFa": "این نکات ساده آمادگی جسمانی را دنبال کنید."}, {"id": 236, "ch": 10, "en": "Keep in mind", "fa": "به خاطر داشته باشید", "pr": "کیپ این مایند", "ex": "Keep in mind to drink water often.", "exFa": "به خاطر داشته باشید مرتب آب بنوشید."}, {"id": 237, "ch": 10, "en": "Stay positive", "fa": "مثبت‌اندیش باشید", "pr": "استی پوزیتیو", "ex": "Stay positive even if you lose a game.", "exFa": "حتی اگر بازی را باختید مثبت‌اندیش باشید."}, {"id": 238, "ch": 10, "en": "Have fun", "fa": "لذت ببرید", "pr": "هو فان", "ex": "Choose a sport so you can have fun.", "exFa": "ورزشی انتخاب کنید تا بتوانید لذت ببرید."}, {"id": 239, "ch": 10, "en": "Mental attitude", "fa": "نگرش ذهنی", "pr": "منتال اتیتیود", "ex": "A good mental attitude helps you succeed.", "exFa": "نگرش ذهنی خوب به موفقیت شما کمک می‌کند."}, {"id": 240, "ch": 10, "en": "Find an activity", "fa": "یک فعالیت پیدا کنید", "pr": "فایند ان اکتیویتی", "ex": "Find an activity that you really enjoy.", "exFa": "فعالیتی پیدا کنید که واقعاً از آن لذت می‌برید."}, {"id": 241, "ch": 10, "en": "More likely", "fa": "محتمل‌تر", "pr": "مور لایکلی", "ex": "You are more likely to continue fun workouts.", "exFa": "احتمال ادامه دادن تمرین‌های شاد بیشتر است."}, {"id": 242, "ch": 10, "en": "Keep with it", "fa": "ادامه دادن / پایبند ماندن", "pr": "کیپ ویت ایت", "ex": "Start slow and keep with it every week.", "exFa": "آرام شروع کنید و هر هفته آن را ادامه دهید."}, {"id": 243, "ch": 10, "en": "Someone else", "fa": "شخص دیگر", "pr": "سام‌وان الس", "ex": "It is fun to exercise with someone else.", "exFa": "ورزش کردن با شخص دیگر سرگرم‌کننده است."}, {"id": 244, "ch": 10, "en": "Family member", "fa": "عضو خانواده", "pr": "فمیلی ممبر", "ex": "Go for a walk with a family member.", "exFa": "با یک عضو خانواده به پیاده‌روی بروید."}, {"id": 245, "ch": 10, "en": "Take it one step at a time", "fa": "گام به گام پیش بروید", "pr": "تیک ایت وان استپ ات ا تایم", "ex": "Take it one step at a time to get fit.", "exFa": "برای آماده شدن گام به گام پیش بروید."}, {"id": 246, "ch": 10, "en": "Small changes", "fa": "تغییرات کوچک", "pr": "اسمال چنجز", "ex": "Small changes make a big difference.", "exFa": "تغییرات کوچک تفاوت بزرگی ایجاد می‌کنند."}, {"id": 247, "ch": 10, "en": "Add up", "fa": "جمع شدن / روی هم رفتن", "pr": "اد آپ", "ex": "Short daily walks add up to better health.", "exFa": "پیاده‌روی‌های کوتاه روزانه روی هم رفته سلامت می‌آورند."}, {"id": 248, "ch": 10, "en": "Walk", "fa": "پیاده‌روی کردن", "pr": "واک", "ex": "Walk to school instead of taking a car.", "exFa": "به‌جای سوار شدن به ماشین، تا مدرسه پیاده بروید."}, {"id": 249, "ch": 10, "en": "Ride your bike", "fa": "دوچرخه‌سواری کردن", "pr": "راید یور بایک", "ex": "Ride your bike to your friend's house.", "exFa": "با دوچرخه به خانه دوستت برو."}, {"id": 250, "ch": 10, "en": "Get a ride", "fa": "سوار ماشین شدن", "pr": "گت ا راید", "ex": "Walk instead of getting a ride.", "exFa": "به‌جای سوار شدن به ماشین، پیاده بروید."}, {"id": 251, "ch": 10, "en": "Get off the bus", "fa": "پیاده شدن از اتوبوس", "pr": "گت آف د باس", "ex": "Get off the bus one stop earlier.", "exFa": "یک ایستگاه زودتر از اتوبوس پیاده شوید."}, {"id": 252, "ch": 10, "en": "Several blocks", "fa": "چند بلوک / خیابان", "pr": "سورال بلاکس", "ex": "Walk several blocks to warm up.", "exFa": "برای گرم شدن چند بلوک پیاده‌روی کنید."}, {"id": 253, "ch": 10, "en": "Rest of the way", "fa": "بقیه راه", "pr": "رست آو د وی", "ex": "Walk the rest of the way home.", "exFa": "بقیه راه تا خانه را پیاده بروید."}, {"id": 254, "ch": 10, "en": "Use the stairs", "fa": "از پله استفاده کنید", "pr": "یوز د استیرز", "ex": "Use the stairs instead of the elevator.", "exFa": "به‌جای آسانسور از پله استفاده کنید."}, {"id": 255, "ch": 10, "en": "Elevator", "fa": "آسانسور", "pr": "الویتور", "ex": "Skip the elevator to burn extra calories.", "exFa": "برای سوزاندن کالری بیشتر از آسانسور استفاده نکنید."}, {"id": 256, "ch": 10, "en": "Get your heart pumping", "fa": "ضربان قلب را بالا ببرید", "pr": "گت یور هارت پامپینگ", "ex": "Jumping rope will get your heart pumping.", "exFa": "طناب زدن ضربان قلب شما را بالا می‌برد."}, {"id": 257, "ch": 10, "en": "Aerobic activity", "fa": "فعالیت هوازی", "pr": "اروبیک اکتیویتی", "ex": "Running and swimming are aerobic activities.", "exFa": "دویدن و شنا فعالیت‌های هوازی هستند."}, {"id": 258, "ch": 10, "en": "Breathe harder", "fa": "نفس‌نفس زدن / تنفس شدیدتر", "pr": "بریذ هاردر", "ex": "Aerobic exercise makes you breathe harder.", "exFa": "تمرین هوازی باعث می‌شود تندتر نفس بکشید."}, {"id": 259, "ch": 10, "en": "Heart rate", "fa": "ضربان قلب", "pr": "هارت ریت", "ex": "Check your heart rate after running.", "exFa": "بعد از دویدن ضربان قلب خود را بررسی کنید."}, {"id": 260, "ch": 10, "en": "Fitness level", "fa": "سطح آمادگی جسمانی", "pr": "فیتنس لول", "ex": "Regular training raises your fitness level.", "exFa": "تمرین منظم سطح آمادگی جسمانی شما را بالا می‌برد."}, {"id": 261, "ch": 10, "en": "Lungs", "fa": "ریه‌ها", "pr": "لانگز", "ex": "Swimming makes your heart and lungs stronger.", "exFa": "شنا قلب و ریه‌های شما را قوی‌تر می‌کند."}, {"id": 262, "ch": 10, "en": "Burns off body fat", "fa": "چربی‌سوزی می‌کند", "pr": "برنز آف بادی فت", "ex": "Aerobic exercise burns off body fat.", "exFa": "تمرین هوازی چربی بدن را می‌سوزاند."}, {"id": 263, "ch": 10, "en": "Examples", "fa": "مثال‌ها", "pr": "اگزامپلز", "ex": "Give three examples of aerobic sports.", "exFa": "سه مثال از ورزش‌های هوازی بزنید."}, {"id": 264, "ch": 10, "en": "Running", "fa": "دویدن", "pr": "رانینگ", "ex": "Running is a great aerobic workout.", "exFa": "دویدن یک تمرین هوازی عالی است."}, {"id": 265, "ch": 10, "en": "Swimming", "fa": "شنا", "pr": "سویمینگ", "ex": "Swimming works all body muscles.", "exFa": "شنا تمام عضلات بدن را به کار می‌گیرد."}, {"id": 266, "ch": 10, "en": "Warm up", "fa": "گرم کردن", "pr": "وارم آپ", "ex": "Always warm up before playing sports.", "exFa": "همیشه قبل از ورزش بدن خود را گرم کنید."}, {"id": 267, "ch": 10, "en": "Easy exercises", "fa": "تمرینات آسان", "pr": "ایزی اکسرسایزز", "ex": "Start your warm-up with easy exercises.", "exFa": "گرم کردن را با تمرینات آسان شروع کنید."}, {"id": 268, "ch": 10, "en": "Mild stretching", "fa": "کشش ملایم", "pr": "مایلد استرچینگ", "ex": "Do mild stretching before a run.", "exFa": "قبل از دویدن کشش ملایم انجام دهید."}, {"id": 269, "ch": 10, "en": "Protect against injury", "fa": "محافظت در برابر آسیب", "pr": "پروتکت اگنست اینجری", "ex": "Warming up helps protect against injury.", "exFa": "گرم کردن به محافظت در برابر آسیب کمک می‌کند."}, {"id": 270, "ch": 10, "en": "Stretching", "fa": "کشش", "pr": "استرچینگ", "ex": "Stretching keeps your body flexible.", "exFa": "کشش بدن شما را انعطاف‌پذیر نگه می‌دارد."}, {"id": 271, "ch": 10, "en": "Muscles", "fa": "عضلات", "pr": "ماسلز", "ex": "Warm up your muscles before sprinting.", "exFa": "قبل از دو سرعت عضلات خود را گرم کنید."}, {"id": 272, "ch": 10, "en": "Joints", "fa": "مفاصل", "pr": "جوینتس", "ex": "Stretching keeps your joints healthy.", "exFa": "کشش مفاصل شما را سالم نگه می‌دارد."}, {"id": 273, "ch": 10, "en": "Flexible", "fa": "انعطاف‌پذیر", "pr": "فلکسیبل", "ex": "Gymnasts are very strong and flexible.", "exFa": "ژیمناست‌ها بسیار قوی و انعطاف‌پذیر هستند."}, {"id": 274, "ch": 10, "en": "Stretch out", "fa": "کشش انجام دادن", "pr": "استرچ اوت", "ex": "Stretch out after every training session.", "exFa": "پس از هر جلسه تمرین کشش انجام دهید."}, {"id": 275, "ch": 10, "en": "Cool down", "fa": "سرد کردن", "pr": "کول داون", "ex": "Walk slowly for five minutes to cool down.", "exFa": "برای سرد کردن پنج دقیقه آرام راه بروید."}, {"id": 276, "ch": 10, "en": "Without stopping", "fa": "بدون توقف", "pr": "ویدآوت استاپینگ", "ex": "Try to jog for twenty minutes without stopping.", "exFa": "سعی کنید ۲۰ دقیقه بدون توقف نرم بدوید."}, {"id": 277, "ch": 10, "en": "Point of pain", "fa": "آستانه درد", "pr": "پوینت آو پین", "ex": "Never exercise to the point of pain.", "exFa": "هرگز تا آستانه درد تمرین نکنید."}, {"id": 278, "ch": 11, "en": "Watch less TV", "fa": "کمتر تلویزیون دیدن", "pr": "واچ لس تی‌وی", "ex": "Watch less TV and spend more time outside.", "exFa": "کمتر تلویزیون ببینید و زمان بیشتری بیرون بگذرانید."}, {"id": 279, "ch": 11, "en": "Hand weights", "fa": "دمبل / وزنه‌های دستی", "pr": "هند ویتس", "ex": "You can use light hand weights at home.", "exFa": "می‌توانید در خانه از دمبل‌های سبک استفاده کنید."}, {"id": 280, "ch": 11, "en": "Stationary bike", "fa": "دوچرخه ثابت", "pr": "استیشنری بایک", "ex": "She rides a stationary bike for thirty minutes.", "exFa": "او سی دقیقه دوچرخه ثابت می‌زند."}, {"id": 281, "ch": 11, "en": "Treadmill", "fa": "تردمیل / نوار نقاله ورزشی", "pr": "تردمیل", "ex": "Running on a treadmill is good indoor cardio.", "exFa": "دویدن روی تردمیل تمرین هوازی داخلی خوبی است."}, {"id": 282, "ch": 11, "en": "Stair climber", "fa": "دستگاه پله‌نورد", "pr": "استیر کلایمر", "ex": "The stair climber strengthens leg muscles.", "exFa": "دستگاه پله‌نورد عضلات پا را تقویت می‌کند."}, {"id": 283, "ch": 11, "en": "Healthy meals", "fa": "وعده‌های غذایی سالم", "pr": "هلثی میلز", "ex": "Eat three healthy meals every day.", "exFa": "هر روز سه وعده غذایی سالم بخورید."}, {"id": 284, "ch": 11, "en": "Servings", "fa": "وعده / سهم غذایی", "pr": "سروینگز", "ex": "Eat at least four servings of fruit daily.", "exFa": "روزانه حداقل چهار سهم میوه بخورید."}, {"id": 285, "ch": 11, "en": "Fruits", "fa": "میوه‌ها", "pr": "فروتس", "ex": "Fresh fruits give you natural vitamins.", "exFa": "میوه‌های تازه به شما ویتامین طبیعی می‌دهند."}, {"id": 286, "ch": 11, "en": "Vegetables", "fa": "سبزیجات", "pr": "وجتبلز", "ex": "Include green vegetables in your lunch.", "exFa": "سبزیجات سبز را در ناهار خود بگنجانید."}, {"id": 287, "ch": 11, "en": "Dairy products", "fa": "لبنیات / محصولات لبنی", "pr": "دری پروداکتس", "ex": "Milk and yogurt are healthy dairy products.", "exFa": "شیر و ماست لبنیات سالم هستند."}, {"id": 288, "ch": 11, "en": "Drink plenty of fluids", "fa": "نوشیدن مایعات فراوان", "pr": "درینک پلنتی آو فلوئیدز", "ex": "Drink plenty of fluids during hot weather.", "exFa": "در هوای گرم مایعات فراوان بنوشید."}, {"id": 289, "ch": 11, "en": "Flavored sports drinks", "fa": "نوشیدنی‌های ورزشی طعم‌دار", "pr": "فلیورد اسپورتس درینکس", "ex": "Avoid flavored sports drinks with high sugar.", "exFa": "از نوشیدنی‌های ورزشی با شکر زیاد پرهیز کنید."}, {"id": 290, "ch": 11, "en": "Replace", "fa": "جایگزین کردن", "pr": "ریپلیس", "ex": "Water helps replace fluids lost in sweat.", "exFa": "آب مایعات از دست رفته در تعریق را جایگزین می‌کند."}, {"id": 291, "ch": 11, "en": "Sweat", "fa": "عرق کردن / تعریق", "pr": "سوئت", "ex": "You lose water and salt when you sweat.", "exFa": "وقتی عرق می‌کنید آب و نمک از دست می‌دهید."}, {"id": 292, "ch": 11, "en": "Soft drinks", "fa": "نوشابه‌های گازدار", "pr": "سافت درینکس", "ex": "Drink fewer regular soft drinks.", "exFa": "نوشابه‌های گازدار کمتری بنوشید."}, {"id": 293, "ch": 11, "en": "Junk food", "fa": "هله‌هوله / غذای ناسالم", "pr": "جانک فود", "ex": "Athletes avoid chips and junk food.", "exFa": "ورزشکاران از چیپس و هله‌هوله پرهیز می‌کنند."}, {"id": 294, "ch": 11, "en": "Fast food", "fa": "فست فود", "pr": "فست فود", "ex": "Eat less fast food to protect your heart.", "exFa": "برای محافظت از قلب فست فود کمتری بخورید."}, {"id": 295, "ch": 11, "en": "Fat", "fa": "چربی", "pr": "فت", "ex": "Fried foods are often full of fat.", "exFa": "غذاهای سرخ‌شده اغلب سرشار از چربی هستند."}, {"id": 296, "ch": 11, "en": "Cholesterol", "fa": "کلسترول", "pr": "کلسترول", "ex": "High cholesterol is bad for your heart.", "exFa": "کلسترول بالا برای قلب شما مضر است."}, {"id": 297, "ch": 11, "en": "Salt", "fa": "نمک", "pr": "سالت", "ex": "Too much salt raises blood pressure.", "exFa": "نمک زیاد فشار خون را بالا می‌برد."}, {"id": 298, "ch": 11, "en": "Sugar", "fa": "شکر / قند", "pr": "شوگر", "ex": "Choose snacks with low sugar.", "exFa": "میان وعده‌هایی با شکر کم انتخاب کنید."}, {"id": 299, "ch": 11, "en": "Hours of sleep", "fa": "ساعات خواب", "pr": "آورز آو اسلیپ", "ex": "Teens need nine to ten hours of sleep.", "exFa": "نوجوانان به ۹ تا ۱۰ ساعت خواب نیاز دارند."}, {"id": 300, "ch": 12, "en": "Timing of eating", "fa": "زمان‌بندی غذا خوردن", "pr": "تایمینگ آو ایتینگ", "ex": "Timing of eating affects your match energy.", "exFa": "زمان‌بندی غذا خوردن روی انرژی مسابقه اثر دارد."}, {"id": 301, "ch": 12, "en": "Fuel in the tank", "fa": "سوخت در بدن (انرژی)", "pr": "فیوئل این د تنک", "ex": "Healthy carbs put fuel in the tank.", "exFa": "کربوهیدرات سالم سوخت بدن را تأمین می‌کند."}, {"id": 302, "ch": 12, "en": "Food intake", "fa": "دریافت غذا / مصرف غذایی", "pr": "فود اینتیک", "ex": "Plan your food intake before a race.", "exFa": "مصرف غذایی خود را قبل از مسابقه برنامه‌ریزی کنید."}, {"id": 303, "ch": 12, "en": "Digest", "fa": "هضم کردن", "pr": "دایجست", "ex": "Wait two hours to digest a big meal.", "exFa": "برای هضم یک وعده بزرگ دو ساعت صبر کنید."}, {"id": 304, "ch": 12, "en": "Uncomfortable", "fa": "ناراحت / سنگین", "pr": "آنکامفرتبل", "ex": "Eating too late makes you feel uncomfortable.", "exFa": "خیلی دیر غذا خوردن باعث احساس سنگینی می‌شود."}, {"id": 305, "ch": 12, "en": "Pre-exercise meal", "fa": "وعده غذایی پیش از تمرین", "pr": "پری اکسرسایز میل", "ex": "Eat your pre-exercise meal 2-3 hours before.", "exFa": "وعده پیش از تمرین را ۲ تا ۳ ساعت قبل بخورید."}, {"id": 306, "ch": 12, "en": "Low in fat", "fa": "کم‌چرب", "pr": "لو این فت", "ex": "Pre-game meals should be low in fat.", "exFa": "وعده‌های قبل از بازی باید کم‌چرب باشند."}, {"id": 307, "ch": 12, "en": "Starchy foods", "fa": "غذاهای نشاسته‌ای", "pr": "استارچی فودز", "ex": "Pasta and rice are starchy foods.", "exFa": "پاستا و برنج غذاهای نشاسته‌ای هستند."}, {"id": 308, "ch": 12, "en": "Porridge", "fa": "فرنی / حریره جو", "pr": "پوریج", "ex": "Porridge is a great pre-training breakfast.", "exFa": "حریره جو صبحانه عالی پیش از تمرین است."}, {"id": 309, "ch": 12, "en": "Pasta", "fa": "پاستا / ماکارونی", "pr": "پاستا", "ex": "Runners often eat pasta before a race.", "exFa": "دوندگان اغلب قبل از مسابقه پاستا می‌خورند."}, {"id": 310, "ch": 12, "en": "Potatoes", "fa": "سیب‌زمینی", "pr": "پتیتوز", "ex": "Boiled potatoes give steady energy.", "exFa": "سیب‌زمینی آب‌پز انرژی پایدار می‌دهد."}, {"id": 311, "ch": 12, "en": "Lack energy", "fa": "کمبود انرژی داشتن", "pr": "لک انرژی", "ex": "Skipping meals makes you lack energy.", "exFa": "حذف وعده غذایی باعث کمبود انرژی می‌شود."}, {"id": 312, "ch": 12, "en": "Light headed", "fa": "سرگیجه / سبک شدن سر", "pr": "لایت هدد", "ex": "Training hungry can make you feel light headed.", "exFa": "تمرین با شکم گرسنه می‌تواند باعث سرگیجه شود."}, {"id": 313, "ch": 12, "en": "Small snack", "fa": "میان وعده کوچک", "pr": "اسمال اسنک", "ex": "Eat a small snack 30 minutes before sport.", "exFa": "۳۰ دقیقه قبل از ورزش یک میان وعده کوچک بخورید."}, {"id": 314, "ch": 12, "en": "Top up energy", "fa": "تکمیل / شارژ کردن انرژی", "pr": "تاپ آپ انرژی", "ex": "A banana helps top up energy quickly.", "exFa": "یک موز به سرعت انرژی را شارژ می‌کند."}, {"id": 315, "ch": 12, "en": "Vigorous sports", "fa": "ورزش‌های شدید و پرتحرک", "pr": "ویگروس اسپورتس", "ex": "Wait an hour before vigorous sports.", "exFa": "قبل از ورزش‌های شدید یک ساعت صبر کنید."}, {"id": 316, "ch": 12, "en": "Well hydrated", "fa": "به‌خوبی آب‌رسانی شده", "pr": "ول هایدریتد", "ex": "Start every match well hydrated.", "exFa": "هر مسابقه را با آب‌رسانی مناسب شروع کنید."}, {"id": 317, "ch": 12, "en": "Carbohydrates", "fa": "کربوهیدرات‌ها", "pr": "کربوهیدریتس", "ex": "Carbohydrates are the main fuel for muscles.", "exFa": "کربوهیدرات‌ها سوخت اصلی عضلات هستند."}, {"id": 318, "ch": 12, "en": "Enhance performance", "fa": "بهبود و ارتقای عملکرد", "pr": "اینهنس پرفورمنس", "ex": "Good nutrition can enhance performance.", "exFa": "تغذیه خوب می‌تواند عملکرد را ارتقا دهد."}, {"id": 319, "ch": 12, "en": "Endurance", "fa": "استقامت", "pr": "اندورنس", "ex": "Marathon running needs high endurance.", "exFa": "دو ماراتن نیازمند استقامت بالاست."}, {"id": 320, "ch": 12, "en": "High intensity", "fa": "شدت بالا", "pr": "های اینتنسیتی", "ex": "Football is a high intensity game.", "exFa": "فوتبال یک بازی با شدت بالاست."}, {"id": 321, "ch": 12, "en": "Carbohydrate stores", "fa": "ذخایر کربوهیدرات", "pr": "کربوهیدریت استورز", "ex": "Long matches lower your carbohydrate stores.", "exFa": "مسابقات طولانی ذخایر کربوهیدرات را کاهش می‌دهند."}, {"id": 322, "ch": 12, "en": "Marathon", "fa": "ماراتن / دوی استقامت", "pr": "ماراتن", "ex": "A marathon is a long-distance running race.", "exFa": "ماراتن یک مسابقه دوی استقامت است."}, {"id": 323, "ch": 12, "en": "Sweating heavily", "fa": "تعریق شدید", "pr": "سوئتینگ هویلی", "ex": "Drink extra water when sweating heavily.", "exFa": "هنگام تعریق شدید آب بیشتری بنوشید."}, {"id": 324, "ch": 12, "en": "Electrolytes", "fa": "الکترولیت‌ها / املاح", "pr": "الکترولایتس", "ex": "Sports drinks replace lost electrolytes.", "exFa": "نوشیدنی‌های ورزشی الکترولیت‌های از دست رفته را جبران می‌کنند."}, {"id": 325, "ch": 12, "en": "Environmental temperature", "fa": "دمای محیط", "pr": "اینوایرونمنتال تمپرچر", "ex": "High environmental temperature increases sweat.", "exFa": "دمای بالای محیط تعریق را افزایش می‌دهد."}, {"id": 326, "ch": 12, "en": "Sip", "fa": "جرعه‌جرعه نوشیدن", "pr": "سیپ", "ex": "Sip small amounts of water during breaks.", "exFa": "در استراحت‌ها جرعه‌جرعه آب بنوشید."}, {"id": 327, "ch": 12, "en": "Thirsty", "fa": "تشنه", "pr": "ثرستی", "ex": "Do not wait until you feel thirsty.", "exFa": "صبر نکنید تا احساس تشنگی کنید."}, {"id": 328, "ch": 12, "en": "Dehydrated", "fa": "کم‌آب شده", "pr": "دیهایدریتد", "ex": "Feeling thirsty means you are already dehydrated.", "exFa": "احساس تشنگی یعنی بدن شما از قبل کم‌آب شده است."}, {"id": 329, "ch": 12, "en": "Hydration levels", "fa": "سطح آب‌رسانی بدن", "pr": "هایدریشن لولز", "ex": "Keep your hydration levels topped up.", "exFa": "سطح آب‌رسانی بدن خود را بالا نگه دارید."}, {"id": 330, "ch": 13, "en": "Optimum recovery", "fa": "ریکاوری / بازیافت بهینه", "pr": "اپتیموم ریکاوری", "ex": "Good food is vital for optimum recovery.", "exFa": "غذای خوب برای ریکاوری بهینه حیاتی است."}, {"id": 331, "ch": 13, "en": "Replenish", "fa": "جایگزین و پر کردن مجدد", "pr": "ریپلنیش", "ex": "Eat carbs after training to replenish energy.", "exFa": "پس از تمرین کربوهیدرات بخورید تا انرژی را پر کنید."}, {"id": 332, "ch": 13, "en": "Post-exercise meal", "fa": "وعده غذایی پس از تمرین", "pr": "پست اکسرسایز میل", "ex": "Your post-exercise meal needs protein and carbs.", "exFa": "وعده پس از تمرین به پروتئین و کربوهیدرات نیاز دارد."}, {"id": 333, "ch": 13, "en": "Wholegrain", "fa": "غلات کامل / سبوس‌دار", "pr": "هول‌گرین", "ex": "Choose wholegrain bread for lasting energy.", "exFa": "برای انرژی ماندگار نان سبوس‌دار انتخاب کنید."}, {"id": 334, "ch": 13, "en": "Lean protein", "fa": "پروتئین کم‌چرب", "pr": "لین پروتئین", "ex": "Chicken breast is a great lean protein.", "exFa": "سینه مرغ یک پروتئین کم‌چرب عالی است."}, {"id": 335, "ch": 13, "en": "Glycogen levels", "fa": "سطح گلیکوژن (ذخیره قند عضله)", "pr": "گلایکوژن لولز", "ex": "Starchy food restores muscle glycogen levels.", "exFa": "غذای نشاسته‌ای سطح گلیکوژن عضله را بازمی‌گرداند."}, {"id": 336, "ch": 13, "en": "Muscle protein", "fa": "پروتئین عضلانی", "pr": "ماسل پروتئین", "ex": "Protein helps repair muscle protein after sport.", "exFa": "پروتئین به ترمیم پروتئین عضلانی پس از ورزش کمک می‌کند."}, {"id": 337, "ch": 13, "en": "Low fat milk", "fa": "شیر کم‌چرب", "pr": "لو فت میلک", "ex": "A glass of low fat milk is a great snack.", "exFa": "یک لیوان شیر کم‌چرب میان وعده عالی است."}, {"id": 338, "ch": 13, "en": "Recovery process", "fa": "فرایند ریکاوری / بازتوانی", "pr": "ریکاوری پراسس", "ex": "Eat within 30-60 minutes to start the recovery process.", "exFa": "برای شروع فرایند ریکاوری ظرف ۳۰ تا ۶۰ دقیقه غذا بخورید."}, {"id": 339, "ch": 13, "en": "Balanced meals", "fa": "وعده‌های غذایی متعادل", "pr": "بالانسد میلز", "ex": "Athletes eat balanced meals every day.", "exFa": "ورزشکاران هر روز وعده‌های غذایی متعادل می‌خورند."}, {"id": 340, "ch": 13, "en": "Nutrients", "fa": "مواد مغذی", "pr": "نوتری‌نتس", "ex": "Fruits and vegetables provide key nutrients.", "exFa": "میوه‌ها و سبزیجات مواد مغذی کلیدی فراهم می‌کنند."}, {"id": 341, "ch": 13, "en": "Restore hydration", "fa": "بازگرداندن آب بدن", "pr": "ریستور هایدریشن", "ex": "Drink water after matches to restore hydration.", "exFa": "پس از مسابقه برای بازگرداندن آب بدن، آب بنوشید."}, {"id": 342, "ch": 13, "en": "Preparation", "fa": "آماده‌سازی", "pr": "پرپریشن", "ex": "Nutrition is part of match preparation.", "exFa": "تغذیه بخشی از آماده‌سازی مسابقه است."}, {"id": 343, "ch": 13, "en": "Unsalted nuts", "fa": "آجیل بدون نمک", "pr": "آن‌سالتد ناتس", "ex": "Unsalted nuts are a healthy recovery snack.", "exFa": "آجیل بدون نمک میان وعده سالم ریکاوری است."}, {"id": 344, "ch": 13, "en": "Nutrient-rich snacks", "fa": "میان وعده‌های سرشار از مواد مغذی", "pr": "نوتری‌نت ریچ اسنکس", "ex": "Keep nutrient-rich snacks in your gym bag.", "exFa": "میان وعده‌های مغذی در ساک ورزشی خود نگه دارید."}, {"id": 345, "ch": 14, "en": "Youth Olympic Games (YOG)", "fa": "بازی‌های المپیک جوانان", "pr": "یوث المپیک گیمز", "ex": "The Youth Olympic Games are held every four years.", "exFa": "بازی‌های المپیک جوانان هر چهار سال برگزار می‌شوند."}, {"id": 346, "ch": 14, "en": "International multi-sport event", "fa": "رویداد چندورزشی بین‌المللی", "pr": "اینترنشنال مالتی‌اسپورت ایونت", "ex": "YOG is an international multi-sport event.", "exFa": "المپیک جوانان یک رویداد چندورزشی بین‌المللی است."}, {"id": 347, "ch": 14, "en": "International Olympic Committee (IOC)", "fa": "کمیته بین‌المللی المپیک", "pr": "اینترنشنال المپیک کامیتی", "ex": "The IOC organizes the Olympic Games.", "exFa": "کمیته بین‌المللی المپیک بازی‌های المپیک را برگزار می‌کند."}, {"id": 348, "ch": 14, "en": "Staggered", "fa": "به‌صورت متناوب / با فاصله", "pr": "استگرد", "ex": "Summer and winter games are held in staggered years.", "exFa": "بازی‌های تابستانی و زمستانی در سال‌های متناوب برگزار می‌شوند."}, {"id": 349, "ch": 14, "en": "Leap years", "fa": "سال‌های کبیسه", "pr": "لیپ اییرز", "ex": "Winter Youth Games take place in leap years.", "exFa": "بازی‌های زمستانی جوانان در سال‌های کبیسه برگزار می‌شوند."}, {"id": 350, "ch": 14, "en": "Age limitation", "fa": "محدودیت سنی", "pr": "ایج لیمیتیشن", "ex": "The age limitation for YOG is 14 to 18.", "exFa": "محدودیت سنی المپیک جوانان ۱۴ تا ۱۸ سال است."}, {"id": 351, "ch": 14, "en": "Hosting costs", "fa": "هزینه‌های میزبانی", "pr": "هوستینگ کاستس", "ex": "The IOC and host city share hosting costs.", "exFa": "کمیته المپیک و شهر میزبان هزینه‌های میزبانی را تقسیم می‌کنند."}, {"id": 352, "ch": 14, "en": "Host city", "fa": "شهر میزبان", "pr": "هوست سیتی", "ex": "Singapore was the first YOG host city.", "exFa": "سنگاپور اولین شهر میزبان المپیک جوانان بود."}, {"id": 353, "ch": 14, "en": "Traveling costs", "fa": "هزینه‌های سفر", "pr": "تراولینگ کاستس", "ex": "The IOC pays the athletes' traveling costs.", "exFa": "کمیته المپیک هزینه‌های سفر ورزشکاران را می‌پردازد."}, {"id": 354, "ch": 14, "en": "Cultural exchange programs", "fa": "برنامه‌های تبادل فرهنگی", "pr": "کالچرال اکسچنج پروگرمز", "ex": "YOG includes cultural exchange programs.", "exFa": "المپیک جوانان شامل برنامه‌های تبادل فرهنگی است."}, {"id": 355, "ch": 14, "en": "Successor", "fa": "جانشین / دنباله‌رو", "pr": "ساکسسور", "ex": "YOG is the successor to the World Youth Games.", "exFa": "المپیک جوانان جانشین بازی‌های جهانی جوانان است."}, {"id": 356, "ch": 14, "en": "Discontinued", "fa": "متوقف شده", "pr": "دیسکانتینیود", "ex": "The older World Youth Games were discontinued.", "exFa": "بازی‌های قدیمی‌تر جهانی جوانان متوقف شدند."}, {"id": 357, "ch": 14, "en": "Senior equivalents", "fa": "همتایان بزرگسالان", "pr": "سینیور ایکوئیولنتس", "ex": "YOG is shorter than its senior equivalents.", "exFa": "المپیک جوانان از همتایان بزرگسال خود کوتاه‌تر است."}, {"id": 358, "ch": 14, "en": "NGO (Non-Governmental Organization)", "fa": "سازمان مردم‌نهاد (غیردولتی)", "pr": "ان‌جی‌او", "ex": "The IOC operates as an international NGO.", "exFa": "کمیته المپیک به عنوان یک سازمان بین‌المللی غیردولتی فعالیت می‌کند."}, {"id": 359, "ch": 15, "en": "3x3 Basketball", "fa": "بسکتبال سه نفره", "pr": "تری بای تری بسکتبال", "ex": "3x3 Basketball is played on a half court.", "exFa": "بسکتبال سه نفره در نیمه زمین بازی می‌شود."}, {"id": 360, "ch": 15, "en": "Archery", "fa": "تیراندازی با کمان", "pr": "آرچری", "ex": "Archery demands a steady hand and focus.", "exFa": "تیراندازی با کمان دست ثابت و تمرکز می‌طلبد."}, {"id": 361, "ch": 15, "en": "Artistic Gymnastics", "fa": "ژیمناستیک هنری", "pr": "آرتیستیک جیمنستیکس", "ex": "Artistic gymnastics combines strength and grace.", "exFa": "ژیمناستیک هنری قدرت و ظرافت را ترکیب می‌کند."}, {"id": 362, "ch": 15, "en": "Artistic Swimming", "fa": "شنای موزون / هنری", "pr": "آرتیستیک سویمینگ", "ex": "Artistic swimming is performed to music.", "exFa": "شنای هنری همراه با موسیقی اجرا می‌شود."}, {"id": 363, "ch": 15, "en": "Athletics", "fa": "دوومیدانی", "pr": "اتلتیکس", "ex": "Athletics includes running, jumping, and throwing.", "exFa": "دوومیدانی شامل دویدن، پریدن و پرتاب کردن است."}, {"id": 364, "ch": 15, "en": "Baseball / Softball", "fa": "بیسبال / سافت‌بال", "pr": "بیسبال / سافت‌بال", "ex": "Baseball and softball use a bat and ball.", "exFa": "بیسبال و سافت‌بال از چوب و توپ استفاده می‌کنند."}, {"id": 365, "ch": 15, "en": "Beach Volleyball", "fa": "والیبال ساحلی", "pr": "بیچ والیبال", "ex": "Beach volleyball is played on sand by pairs.", "exFa": "والیبال ساحلی به‌صورت دونفره روی شن بازی می‌شود."}, {"id": 366, "ch": 15, "en": "Boxing", "fa": "بوکس", "pr": "باکسینگ", "ex": "Boxing builds speed and upper body stamina.", "exFa": "بوکس سرعت و استقامت بالاتنه را می‌سازد."}, {"id": 367, "ch": 15, "en": "Canoe Sprint / Slalom", "fa": "کانو سرعت / اسلالوم (قایقرانی)", "pr": "کنو اسپرینت / اسلالوم", "ex": "Canoe sprint is a fast water race.", "exFa": "کانو سرعت یک مسابقه سریع آبی است."}, {"id": 368, "ch": 15, "en": "Cycling (BMX / Road / Track)", "fa": "دوچرخه‌سواری (بی‌ام‌ایکس / جاده / پیست)", "pr": "سایکلینگ", "ex": "Cycling has road, track, and BMX events.", "exFa": "دوچرخه‌سواری شامل مسابقات جاده، پیست و بی‌ام‌ایکس است."}, {"id": 369, "ch": 15, "en": "Mountain Bike", "fa": "دوچرخه‌سواری کوهستان", "pr": "مانتن بایک", "ex": "Mountain bike races happen on rough trails.", "exFa": "مسابقات دوچرخه کوهستان در مسیرهای ناهموار برگزار می‌شود."}, {"id": 370, "ch": 15, "en": "Diving", "fa": "شیرجه", "pr": "دایوینگ", "ex": "Diving requires precise body control in air.", "exFa": "شیرجه نیازمند کنترل دقیق بدن در هواست."}, {"id": 371, "ch": 15, "en": "Equestrian", "fa": "سوارکاری", "pr": "ایکوئستریان", "ex": "Equestrian includes jumping and dressage.", "exFa": "سوارکاری شامل پرش و درساژ است."}, {"id": 372, "ch": 15, "en": "Fencing", "fa": "شمشیربازی", "pr": "فنسینگ", "ex": "Fencing is a fast Olympic sword sport.", "exFa": "شمشیربازی یک ورزش سریع المپیکی است."}, {"id": 373, "ch": 15, "en": "Handball", "fa": "هندبال", "pr": "هندبال", "ex": "Handball players score by throwing the ball.", "exFa": "بازیکنان هندبال با پرتاب توپ گل می‌زنند."}, {"id": 374, "ch": 15, "en": "Hockey", "fa": "هاکی", "pr": "هاکی", "ex": "Hockey players use sticks to move the ball.", "exFa": "بازیکنان هاکی برای حرکت توپ از چوب استفاده می‌کنند."}, {"id": 375, "ch": 15, "en": "Judo", "fa": "جودو", "pr": "جودو", "ex": "Judo is a famous Japanese martial art.", "exFa": "جودو یک هنر رزمی مشهور ژاپنی است."}, {"id": 376, "ch": 15, "en": "Karate (Kata / Kumite)", "fa": "کاراته (کاتا / کومیته)", "pr": "کاراته", "ex": "Karate competitions include kata and kumite.", "exFa": "مسابقات کاراته شامل کاتا و کومیته است."}, {"id": 377, "ch": 15, "en": "Marathon Swimming", "fa": "شنای ماراتن (آب‌های آزاد)", "pr": "ماراتن سویمینگ", "ex": "Marathon swimming takes place in open water.", "exFa": "شنای ماراتن در آب‌های آزاد برگزار می‌شود."}, {"id": 378, "ch": 15, "en": "Modern Pentathlon", "fa": "پنج‌گانه مدرن", "pr": "مادرن پنتاتلون", "ex": "Modern pentathlon combines five different sports.", "exFa": "پنج‌گانه مدرن پنج ورزش مختلف را ترکیب می‌کند."}, {"id": 379, "ch": 15, "en": "Rhythmic Gymnastics", "fa": "ژیمناستیک ریتمیک", "pr": "ریتمیک جیمنستیکس", "ex": "Rhythmic gymnastics uses ribbons and hoops.", "exFa": "ژیمناستیک ریتمیک از روبان و حلقه استفاده می‌کند."}, {"id": 380, "ch": 15, "en": "Rowing", "fa": "روئینگ / قایقرانی پارویی", "pr": "روئینگ", "ex": "Rowing requires great team rhythm.", "exFa": "روئینگ نیازمند هماهنگی عالی تیمی است."}, {"id": 381, "ch": 15, "en": "Rugby", "fa": "راگبی", "pr": "راگبی", "ex": "Rugby is a high-contact team sport.", "exFa": "راگبی یک ورزش تیمی پربرخورد است."}, {"id": 382, "ch": 15, "en": "Sailing", "fa": "قایقرانی بادبانی", "pr": "سیلینگ", "ex": "Sailing uses wind power to move the boat.", "exFa": "قایقرانی بادبانی از نیروی باد برای حرکت قایق استفاده می‌کند."}, {"id": 383, "ch": 15, "en": "Skateboarding", "fa": "اسکیت‌بوردینگ", "pr": "اسکیت‌بوردینگ", "ex": "Skateboarding is a modern youth Olympic sport.", "exFa": "اسکیت‌بوردینگ یک ورزش مدرن المپیک جوانان است."}, {"id": 384, "ch": 15, "en": "Sport Climbing", "fa": "سنگ‌نوردی ورزشی", "pr": "اسپورت کلایمبینگ", "ex": "Sport climbing tests finger strength and agility.", "exFa": "سنگ‌نوردی قدرت انگشتان و چابکی را می‌سنجد."}, {"id": 385, "ch": 15, "en": "Surfing", "fa": "موج‌سواری", "pr": "سرفینگ", "ex": "Surfing requires strong balance on ocean waves.", "exFa": "موج‌سواری نیازمند تعادل قوی روی امواج دریاست."}, {"id": 386, "ch": 15, "en": "Table Tennis", "fa": "تنیس روی میز (پینگ‌پنگ)", "pr": "تیبل تنیس", "ex": "Table tennis improves fast reflexes.", "exFa": "تنیس روی میز واکنش‌های سریع را تقویت می‌کند."}, {"id": 387, "ch": 15, "en": "Taekwondo", "fa": "تکواندو", "pr": "تکواندو", "ex": "Taekwondo is known for high fast kicks.", "exFa": "تکواندو به ضربات پای بلند و سریع معروف است."}, {"id": 388, "ch": 15, "en": "Trampoline Gymnastics", "fa": "ژیمناستیک ترامپولین", "pr": "ترامپولین جیمنستیکس", "ex": "Athletes jump high in trampoline gymnastics.", "exFa": "ورزشکاران در ژیمناستیک ترامپولین بسیار بالا می‌پرند."}, {"id": 389, "ch": 15, "en": "Triathlon", "fa": "سه‌گانه (شنا، دوچرخه، دو)", "pr": "ترایاتلون", "ex": "Triathlon combines swimming, cycling, and running.", "exFa": "ورزش سه‌گانه شامل شنا، دوچرخه‌سواری و دویدن است."}, {"id": 390, "ch": 15, "en": "Volleyball", "fa": "والیبال", "pr": "والیبال", "ex": "Volleyball is played over a high net.", "exFa": "والیبال روی یک تور بلند بازی می‌شود."}, {"id": 391, "ch": 15, "en": "Water Polo", "fa": "واترپلو", "pr": "واترپلو", "ex": "Water polo is a tough team swimming sport.", "exFa": "واترپلو یک ورزش تیمی سخت در آب است."}, {"id": 392, "ch": 15, "en": "Weightlifting", "fa": "وزنه‌برداری", "pr": "ویت‌لیفتینگ", "ex": "Weightlifting tests maximum body strength.", "exFa": "وزنه‌برداری حداکثر قدرت بدن را می‌سنجد."}, {"id": 393, "ch": 15, "en": "Wrestling", "fa": "کشتی", "pr": "رسلینگ", "ex": "Wrestling is Iran's most historic Olympic sport.", "exFa": "کشتی تاریخی‌ترین ورزش المپیکی ایران است."}, {"id": 394, "ch": 16, "en": "Career options", "fa": "گزینه‌های شغلی", "pr": "کریر آپشنز", "ex": "PE graduates have many career options.", "exFa": "فارغ‌التحصیلان تربیت بدنی گزینه‌های شغلی زیادی دارند."}, {"id": 395, "ch": 16, "en": "Sports Academy", "fa": "آکادمی ورزشی", "pr": "اسپورتس آکادمی", "ex": "He coaches youth players at a sports academy.", "exFa": "او در یک آکادمی ورزشی به جوانان مربیگری می‌کند."}, {"id": 396, "ch": 16, "en": "Health clubs", "fa": "باشگاه‌های تندرستی", "pr": "هلث کلابز", "ex": "Health clubs hire certified fitness trainers.", "exFa": "باشگاه‌های تندرستی مربیان دارای مدرک استخدام می‌کنند."}, {"id": 397, "ch": 16, "en": "Manufacturing companies", "fa": "شرکت‌های تولیدی (تجهیزات ورزشی)", "pr": "منیوفکچرینگ کامپنیز", "ex": "Sports goods manufacturing companies make shoes and balls.", "exFa": "شرکت‌های تولیدی تجهیزات ورزشی کفش و توپ می‌سازند."}, {"id": 398, "ch": 16, "en": "Marketing", "fa": "بازاریابی", "pr": "مارکتینگ", "ex": "Sports marketing promotes teams and brands.", "exFa": "بازاریابی ورزشی تیم‌ها و برندها را تبلیغ می‌کند."}, {"id": 399, "ch": 16, "en": "Commentator", "fa": "گزارشگر ورزشی", "pr": "کامنتیتور", "ex": "The commentator described every goal excitedly.", "exFa": "گزارشگر هر گل را با هیجان توصیف کرد."}, {"id": 400, "ch": 16, "en": "Sports Journalist", "fa": "خبرنگار ورزشی", "pr": "اسپورتس جورنالیست", "ex": "A sports journalist writes articles about matches.", "exFa": "خبرنگار ورزشی درباره مسابقات مقاله می‌نویسد."}, {"id": 401, "ch": 16, "en": "Sports Trainer", "fa": "مربی بدنساز / تمرین‌دهنده ورزشی", "pr": "اسپورتس ترینر", "ex": "A sports trainer plans safe workouts.", "exFa": "مربی ورزشی تمرینات ایمن برنامه‌ریزی می‌کند."}, {"id": 402, "ch": 16, "en": "Assistant Professor", "fa": "استادیار دانشگاه", "pr": "اسیستنت پرفسور", "ex": "An assistant professor teaches PE at university.", "exFa": "استادیار در دانشگاه تربیت بدنی تدریس می‌کند."}, {"id": 403, "ch": 16, "en": "Sports Manager", "fa": "مدیر ورزشی", "pr": "اسپورتس منیجر", "ex": "The sports manager runs the whole club.", "exFa": "مدیر ورزشی کل باشگاه را اداره می‌کند."}, {"id": 404, "ch": 16, "en": "Physical Therapist", "fa": "فیزیوتراپیست", "pr": "فیزیکال تراپیست", "ex": "The physical therapist helps athletes heal.", "exFa": "فیزیوتراپیست به بهبود ورزشکاران کمک می‌کند."}, {"id": 405, "ch": 16, "en": "Health Educator", "fa": "مربی و مدرس سلامت", "pr": "هلث اجوکیتور", "ex": "A health educator teaches healthy habits.", "exFa": "مدرس سلامت عادت‌های سالم را آموزش می‌دهد."}, {"id": 406, "ch": 16, "en": "Fitness Instructor", "fa": "مربی آمادگی جسمانی", "pr": "فیتنس اینستراکتور", "ex": "The fitness instructor leads group workouts.", "exFa": "مربی آمادگی جسمانی تمرین‌های گروهی را هدایت می‌کند."}, {"id": 407, "ch": 16, "en": "Fitness Centres", "fa": "مراکز تناسب اندام", "pr": "فیتنس سنترز", "ex": "Fitness centres offer modern gym equipment.", "exFa": "مراکز تناسب اندام تجهیزات مدرن ورزشی ارائه می‌دهند."}, {"id": 408, "ch": 16, "en": "Sport Professional", "fa": "ورزشکار / متخصص حرفه‌ای ورزش", "pr": "اسپورت پرفشنال", "ex": "A sport professional earns income from sport.", "exFa": "متخصص حرفه‌ای ورزش از طریق ورزش درآمد دارد."}, {"id": 409, "ch": 16, "en": "Sport Career", "fa": "مسیر شغلی ورزشی", "pr": "اسپورت کریر", "ex": "Plan your sport career while in school.", "exFa": "مسیر شغلی ورزشی خود را از زمان مدرسه برنامه‌ریزی کنید."}, {"id": 410, "ch": 16, "en": "Learning Pyramid", "fa": "هرم آموزش / یادگیری", "pr": "لرنینگ پیرامید", "ex": "The Learning Pyramid shows how we remember best.", "exFa": "هرم یادگیری نشان می‌دهد چگونه بهتر به خاطر می‌سپاریم."}, {"id": 411, "ch": 16, "en": "Retention rates", "fa": "نرخ ماندگاری یادگیری", "pr": "ریتنشن ریتس", "ex": "Active practice has the highest retention rates.", "exFa": "تمرین عملی بالاترین نرخ ماندگاری یادگیری را دارد."}, {"id": 412, "ch": 16, "en": "Lecture", "fa": "سخنرانی (۵٪ یادگیری)", "pr": "لکچر", "ex": "Listening to a lecture alone has low retention.", "exFa": "شنیدن سخنرانی به‌تنهایی ماندگاری کمی دارد."}, {"id": 413, "ch": 16, "en": "Reading", "fa": "خواندن (۱۰٪ یادگیری)", "pr": "ریدینگ", "ex": "Reading alone gives about ten percent retention.", "exFa": "خواندن به‌تنهایی حدود ۱۰ درصد ماندگاری دارد."}, {"id": 414, "ch": 16, "en": "Audiovisual", "fa": "سمعی-بصری (۲۰٪ یادگیری)", "pr": "آدیوویژوال", "ex": "Videos and audio are audiovisual learning.", "exFa": "ویدیوها و صداها یادگیری سمعی-بصری هستند."}, {"id": 415, "ch": 16, "en": "Demonstration", "fa": "نمایش کار (۳۰٪ یادگیری)", "pr": "دمانستریشن", "ex": "The coach shows the move by demonstration.", "exFa": "مربی حرکت را با نمایش کار نشان می‌دهد."}, {"id": 416, "ch": 16, "en": "Discussion", "fa": "مباحثه و گفت‌وگو (۵۰٪ یادگیری)", "pr": "دیسکاشن", "ex": "Class discussion raises learning to fifty percent.", "exFa": "مباحثه کلاسی یادگیری را به ۵۰ درصد می‌رساند."}, {"id": 417, "ch": 16, "en": "Practice doing", "fa": "تمرین عملی (۷۵٪ یادگیری)", "pr": "پرکتیس دوئینگ", "ex": "Practice doing helps you retain 75 percent.", "exFa": "تمرین عملی باعث ۷۵ درصد ماندگاری یادگیری می‌شود."}, {"id": 418, "ch": 16, "en": "Teach others", "fa": "آموزش به دیگران (۹۰٪ یادگیری)", "pr": "تیچ آدرز", "ex": "When you teach others, you learn 90 percent.", "exFa": "وقتی به دیگران آموزش می‌دهید ۹۰ درصد یاد می‌گیرید."}];
+    const DB_NAME = 'SahandPE3_DB';
+    const STORE_NAME = 'appState';
+    const LS_KEY = 'sahand_pe3_state_v3';
+
+    let appData = null;
+    let reviewQueue = [];
+    let currentIdx = 0;
+    let isFlipped = false;
+    let starOnlyFilter = false;
+    let deferredInstallPrompt = null;
+
+    // Quiz State
+    let quizQuestions = [];
+    let quizIdx = 0;
+    let quizScore = 0;
+    let quizMistakes = [];
+    let quizSeconds = 0;
+    let quizTimerHandle = null;
+    let quizAnswered = false;
+
+    // Pomodoro State
+    let pomoSeconds = 25 * 60;
+    let pomoIsBreak = false;
+    let pomoRunning = false;
+    let pomoHandle = null;
+
+    function todayKey() {
+      const d = new Date();
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+
+    function createDefaultAppData() {
+      const defExam = new Date(Date.now() + 21 * 86400000).toISOString().slice(0, 10);
+      return {
+        version: 3,
+        dailyLimit: 50,
+        todayDate: todayKey(),
+        todayCount: 0,
+        autoSpeak: true,
+        examDate: defExam,
+        activeChapters: CHAPTERS.map(c => c.id),
+        starred: {},
+        fsrs: {}
+      };
+    }
+
+    function ensureAppDataReady() {
+      if (!appData || typeof appData !== 'object') {
+        appData = createDefaultAppData();
+      }
+      if (!Array.isArray(appData.activeChapters)) appData.activeChapters = CHAPTERS.map(c => c.id);
+      if (!appData.starred || typeof appData.starred !== 'object') appData.starred = {};
+      if (!appData.fsrs || typeof appData.fsrs !== 'object') appData.fsrs = {};
+      if (typeof appData.dailyLimit !== 'number' || isNaN(appData.dailyLimit)) appData.dailyLimit = 50;
+      if (typeof appData.autoSpeak !== 'boolean') appData.autoSpeak = true;
+      const tk = todayKey();
+      if (appData.todayDate !== tk) {
+        appData.todayDate = tk;
+        appData.todayCount = 0;
+      }
+      if (typeof appData.todayCount !== 'number' || isNaN(appData.todayCount)) appData.todayCount = 0;
+      if (!appData.examDate) appData.examDate = new Date(Date.now() + 21 * 86400000).toISOString().slice(0, 10);
+    }
+
+    // IndexedDB + localStorage persistence
+    function openDB() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) return reject(new Error('No IDB'));
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(STORE_NAME)) {
+            db.createObjectStore(STORE_NAME);
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function loadAppData() {
+      try {
+        const db = await openDB();
+        const data = await new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE_NAME, 'readonly');
+          const req = tx.objectStore(STORE_NAME).get('main');
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+        if (data) {
+          appData = data;
+          ensureAppDataReady();
+          return;
+        }
+      } catch (e) {}
+      try {
+        const raw = localStorage.getItem(LS_KEY);
+        if (raw) appData = JSON.parse(raw);
+      } catch (e) {}
+      ensureAppDataReady();
+    }
+
+    async function saveAppData() {
+      ensureAppDataReady();
+      try {
+        localStorage.setItem(LS_KEY, JSON.stringify(appData));
+      } catch (e) {}
+      try {
+        const db = await openDB();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE_NAME, 'readwrite');
+          tx.objectStore(STORE_NAME).put(appData, 'main');
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      } catch (e) {}
+    }
+
+    // FSRS v4.5 Simplified Core
+    function computeFsrsNext(state, rating) {
+      const now = Date.now();
+      const s0 = [0.4, 1.2, 3.0, 6.5];
+      let stability = state && state.stability ? state.stability : s0[rating - 1];
+      let difficulty = state && state.difficulty ? state.difficulty : 5.0;
+      let reps = state && state.reps ? state.reps : 0;
+      let lapses = state && state.lapses ? state.lapses : 0;
+
+      if (reps === 0) {
+        stability = s0[rating - 1];
+        difficulty = Math.min(10, Math.max(1, 5.5 - (rating - 3) * 0.9));
+      } else {
+        difficulty = Math.min(10, Math.max(1, difficulty - 0.65 * (rating - 3)));
+        if (rating === 1) {
+          lapses += 1;
+          stability = Math.max(0.2, stability * 0.35);
+        } else {
+          const factor = rating === 2 ? 1.2 : (rating === 3 ? 2.15 : 2.95);
+          stability = Math.min(365, stability * factor * (1 + (10 - difficulty) * 0.04));
+        }
+      }
+      reps += 1;
+      const intervalDays = rating === 1 ? (10 / 1440) : Math.max(1, Math.round(stability));
+      const due = now + intervalDays * 86400000;
+      return { stability, difficulty, reps, lapses, intervalDays, due, lastReview: now };
+    }
+
+    function formatInterval(days, rating) {
+      if (rating === 1) return '۱۰ دقیقه';
+      if (days < 1) return 'امروز';
+      if (days === 1) return '۱ روز';
+      if (days < 30) return days + ' روز';
+      return Math.round(days / 30) + ' ماه';
+    }
+
+    // Speech Synthesis (Web Speech API)
+    function speakText(text, rate = 1.0) {
+      if (!('speechSynthesis' in window) || !text) return;
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'en-US';
+        u.rate = rate;
+        const voices = window.speechSynthesis.getVoices();
+        const enVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('en-us')) ||
+                        voices.find(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+        if (enVoice) u.voice = enVoice;
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+
+    function getCurrentCard() {
+      if (!reviewQueue.length || currentIdx < 0 || currentIdx >= reviewQueue.length) return null;
+      return reviewQueue[currentIdx];
+    }
+
+    function speakWord(rate) {
+      const c = getCurrentCard();
+      if (c) speakText(c.en, rate);
+    }
+
+    function speakExample(rate) {
+      const c = getCurrentCard();
+      if (c) speakText(c.ex, rate);
+    }
+
+    // Build Round-Robin Review Queue across active chapters
+    function rebuildReviewQueue() {
+      ensureAppDataReady();
+      const activeSet = new Set(appData.activeChapters);
+      const now = Date.now();
+      const byCh = new Map();
+
+      for (const ch of CHAPTERS) {
+        if (activeSet.has(ch.id)) byCh.set(ch.id, []);
+      }
+
+      for (const card of CARDS) {
+        if (!activeSet.has(card.ch)) continue;
+        if (starOnlyFilter && !appData.starred[card.id]) continue;
+        const st = appData.fsrs[card.id];
+        const isDue = !st || (st.due <= now);
+        if (isDue) {
+          byCh.get(card.ch).push(card);
+        }
+      }
+
+      // Round-Robin preserving order inside each chapter
+      const queue = [];
+      let added = true;
+      while (added) {
+        added = false;
+        for (const list of byCh.values()) {
+          if (list.length > 0) {
+            queue.push(list.shift());
+            added = true;
+          }
+        }
+      }
+
+      reviewQueue = queue;
+      currentIdx = 0;
+      isFlipped = false;
+      renderReviewCard();
+    }
+
+    function isDailyLimitReached() {
+      ensureAppDataReady();
+      return appData.dailyLimit > 0 && appData.todayCount >= appData.dailyLimit;
+    }
+
+    function renderReviewCard() {
+      ensureAppDataReady();
+      const limitStr = appData.dailyLimit > 0 ? appData.dailyLimit : '∞';
+      document.getElementById('statToday').textContent = appData.todayCount + '/' + limitStr;
+      document.getElementById('statDue').textContent = reviewQueue.length;
+      document.getElementById('statStar').textContent = Object.keys(appData.starred).filter(k => appData.starred[k]).length;
+
+      const limitInfo = document.getElementById('limitTodayInfo');
+      if (limitInfo) limitInfo.textContent = 'امروز: ' + appData.todayCount + ' / ' + limitStr;
+
+      const frontEl = document.getElementById('cardFront');
+      const backEl = document.getElementById('cardBack');
+      const emptyEl = document.getElementById('cardEmpty');
+      const controlsEl = document.getElementById('reviewControls');
+      const metaEl = document.getElementById('cardMetaTiny');
+
+      // Enforce Daily Limit strictly!
+      if (isDailyLimitReached()) {
+        frontEl.classList.add('hidden');
+        backEl.classList.add('hidden');
+        metaEl.classList.add('hidden');
+        controlsEl.classList.add('hidden');
+        emptyEl.classList.remove('hidden');
+        document.getElementById('emptyIcon').textContent = '🎯';
+        document.getElementById('emptyTitle').textContent = 'سقف مرور روزانه تکمیل شد!';
+        document.getElementById('emptyDesc').textContent = 'آفرین! امروز ' + appData.todayCount + ' کارت از سقف ' + appData.dailyLimit + ' کارت را با موفقیت مرور کردی.';
+        document.getElementById('btnAdd20').classList.remove('hidden');
+        return;
+      }
+
+      const card = getCurrentCard();
+      if (!card) {
+        frontEl.classList.add('hidden');
+        backEl.classList.add('hidden');
+        metaEl.classList.add('hidden');
+        controlsEl.classList.add('hidden');
+        emptyEl.classList.remove('hidden');
+        document.getElementById('emptyIcon').textContent = '🎉';
+        document.getElementById('emptyTitle').textContent = starOnlyFilter ? 'کارت ستاره‌دار در صف مرور نیست!' : 'همه کارت‌های امروز مرور شدند!';
+        document.getElementById('emptyDesc').textContent = 'فصل‌های بیشتری انتخاب کن یا وارد آزمون چهارگزینه‌ای شو.';
+        document.getElementById('btnAdd20').classList.add('hidden');
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      metaEl.classList.remove('hidden');
+      controlsEl.classList.remove('hidden');
+
+      const chObj = CHAPTERS.find(c => c.id === card.ch);
+      metaEl.textContent = 'پودمان ۳ · ' + (chObj ? chObj.title : '');
+
+      document.getElementById('frontWordEn').textContent = card.en;
+      document.getElementById('frontPron').textContent = 'تلفظ تقریبی: ' + card.pr;
+      document.getElementById('backWordSmall').textContent = card.en;
+      document.getElementById('backMeaningFa').textContent = card.fa;
+      document.getElementById('backExEn').textContent = card.ex;
+      document.getElementById('backExFa').textContent = card.exFa;
+
+      if (isFlipped) {
+        frontEl.classList.add('hidden');
+        backEl.classList.remove('hidden');
+        document.getElementById('btnShowAnswer').classList.add('hidden');
+        document.getElementById('fsrsButtons').classList.remove('hidden');
+      } else {
+        frontEl.classList.remove('hidden');
+        backEl.classList.add('hidden');
+        document.getElementById('btnShowAnswer').classList.remove('hidden');
+        document.getElementById('fsrsButtons').classList.add('hidden');
+      }
+
+      const st = appData.fsrs[card.id];
+      document.getElementById('int1').textContent = formatInterval(computeFsrsNext(st, 1).intervalDays, 1);
+      document.getElementById('int2').textContent = formatInterval(computeFsrsNext(st, 2).intervalDays, 2);
+      document.getElementById('int3').textContent = formatInterval(computeFsrsNext(st, 3).intervalDays, 3);
+      document.getElementById('int4').textContent = formatInterval(computeFsrsNext(st, 4).intervalDays, 4);
+
+      document.getElementById('cardPosText').textContent = (currentIdx + 1) + ' / ' + reviewQueue.length;
+      document.getElementById('btnPrevCard').disabled = currentIdx <= 0;
+      document.getElementById('btnNextCard').disabled = currentIdx >= reviewQueue.length - 1;
+
+      const starBtn = document.getElementById('btnStarCard');
+      if (appData.starred[card.id]) {
+        starBtn.textContent = '⭐';
+        starBtn.classList.add('starred');
+      } else {
+        starBtn.textContent = '☆';
+        starBtn.classList.remove('starred');
+      }
+
+      // Auto-speak when front is shown and review tab is active
+      if (!isFlipped && appData.autoSpeak && document.getElementById('tab-review').classList.contains('active')) {
+        setTimeout(() => {
+          const nowCard = getCurrentCard();
+          if (nowCard && nowCard.id === card.id && !isFlipped) {
+            speakText(card.en, 1.0);
+          }
+        }, 120);
+      }
+    }
+
+    function flipCard() {
+      if (!getCurrentCard()) return;
+      isFlipped = true;
+      renderReviewCard();
+    }
+
+    async function rateCard(rating) {
+      ensureAppDataReady();
+      const card = getCurrentCard();
+      if (!card) return;
+      appData.fsrs[card.id] = computeFsrsNext(appData.fsrs[card.id], rating);
+      appData.todayCount += 1;
+      await saveAppData();
+
+      if (rating === 1) {
+        // Re-insert near end of current short queue
+        const removed = reviewQueue.splice(currentIdx, 1)[0];
+        reviewQueue.splice(Math.min(reviewQueue.length, currentIdx + 4), 0, removed);
+      } else {
+        reviewQueue.splice(currentIdx, 1);
+      }
+      if (currentIdx >= reviewQueue.length) currentIdx = Math.max(0, reviewQueue.length - 1);
+      isFlipped = false;
+      renderReviewCard();
+    }
+
+    function navigateCard(delta) {
+      const next = currentIdx + delta;
+      if (next >= 0 && next < reviewQueue.length) {
+        currentIdx = next;
+        isFlipped = false;
+        renderReviewCard();
+      }
+    }
+
+    async function toggleStarCurrent() {
+      ensureAppDataReady();
+      const card = getCurrentCard();
+      if (!card) return;
+      appData.starred[card.id] = !appData.starred[card.id];
+      if (!appData.starred[card.id]) delete appData.starred[card.id];
+      await saveAppData();
+      renderReviewCard();
+      showToast(appData.starred[card.id] ? 'به ستاره‌دارها اضافه شد ⭐' : 'از ستاره‌دارها حذف شد');
+    }
+
+    function toggleStarOnlyFilter() {
+      starOnlyFilter = !starOnlyFilter;
+      document.getElementById('btnStarFilter').classList.toggle('on', starOnlyFilter);
+      rebuildReviewQueue();
+      showToast(starOnlyFilter ? 'فقط لغات ستاره‌دار نمایش داده می‌شوند' : 'همه لغات فعال نمایش داده می‌شوند');
+    }
+
+    async function toggleAutoSpeak() {
+      ensureAppDataReady();
+      appData.autoSpeak = !appData.autoSpeak;
+      updateAutoSpeakBtn();
+      await saveAppData();
+      showToast(appData.autoSpeak ? 'پخش خودکار تلفظ روشن شد 🔊' : 'پخش خودکار تلفظ خاموش شد 🔇');
+    }
+
+    function updateAutoSpeakBtn() {
+      const btn = document.getElementById('btnAutoSpeak');
+      btn.classList.toggle('on', appData.autoSpeak);
+      btn.textContent = appData.autoSpeak ? '🔊 خودکار' : '🔇 خاموش';
+    }
+
+    // Daily Limit Controls
+    async function setDailyLimit(val) {
+      ensureAppDataReady();
+      const n = Math.min(500, Math.max(0, parseInt(val, 10) || 0));
+      appData.dailyLimit = n;
+      syncLimitInputs();
+      await saveAppData();
+      renderReviewCard();
+    }
+
+    function adjustDailyLimit(delta) {
+      ensureAppDataReady();
+      setDailyLimit(appData.dailyLimit + delta);
+    }
+
+    async function increaseDailyLimitBy20() {
+      ensureAppDataReady();
+      appData.dailyLimit = Math.min(500, appData.dailyLimit + 20);
+      syncLimitInputs();
+      await saveAppData();
+      renderReviewCard();
+      showToast('سقف روزانه ۲۰ کارت افزایش یافت');
+    }
+
+    async function resetTodayCount() {
+      ensureAppDataReady();
+      appData.todayCount = 0;
+      await saveAppData();
+      renderReviewCard();
+      showToast('شمارنده مرور امروز صفر شد 🔄');
+    }
+
+    function syncLimitInputs() {
+      document.getElementById('limitRange').value = appData.dailyLimit;
+      document.getElementById('limitNum').value = appData.dailyLimit;
+    }
+
+    // Tabs Navigation
+    function switchTab(name) {
+      ensureAppDataReady();
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+      const target = document.getElementById('tab-' + name);
+      if (target) target.classList.add('active');
+
+      if (name === 'chapters') renderManageCourses();
+      if (name === 'dict') renderDictionary();
+      if (name === 'quiz') updateQuizPoolBadge();
+      if (name === 'review') renderReviewCard();
+    }
+
+    // Multi-Chapter Picker
+    function renderManageCourses() {
+      ensureAppDataReady();
+      const activeSet = new Set(appData.activeChapters);
+      const grid = document.getElementById('chaptersGrid');
+      grid.innerHTML = '';
+      let totalSelectedCards = 0;
+
+      for (const ch of CHAPTERS) {
+        const count = CARDS.filter(c => c.ch === ch.id).length;
+        const isSel = activeSet.has(ch.id);
+        if (isSel) totalSelectedCards += count;
+
+        const label = document.createElement('label');
+        label.className = 'ch-item' + (isSel ? ' selected' : '');
+        label.innerHTML = `
+          <input type="checkbox" ${isSel ? 'checked' : ''} onchange="toggleChapter(${ch.id}, this.checked)" />
+          <div class="ch-text">
+            <div class="ch-name">${ch.title}</div>
+            <div class="ch-count">${count} لغت تخصصی</div>
+          </div>
+        `;
+        grid.appendChild(label);
+      }
+      document.getElementById('selectedStats').textContent = totalSelectedCards + ' لغت انتخاب‌شده';
+      updateQuizPoolBadge();
+    }
+
+    async function toggleChapter(chId, checked) {
+      ensureAppDataReady();
+      const set = new Set(appData.activeChapters);
+      if (checked) set.add(chId);
+      else set.delete(chId);
+      appData.activeChapters = Array.from(set).sort((a, b) => a - b);
+      await saveAppData();
+      renderManageCourses();
+      rebuildReviewQueue();
+    }
+
+    async function selectAllChapters(all) {
+      ensureAppDataReady();
+      appData.activeChapters = all ? CHAPTERS.map(c => c.id) : [];
+      await saveAppData();
+      renderManageCourses();
+      rebuildReviewQueue();
+    }
+
+    function applyChaptersAndGo(tab) {
+      if (!appData.activeChapters.length) {
+        showToast('حداقل یک فصل انتخاب کنید!');
+        return;
+      }
+      rebuildReviewQueue();
+      switchTab(tab);
+    }
+
+    // Quiz Engine
+    function updateQuizPoolBadge() {
+      ensureAppDataReady();
+      const activeSet = new Set(appData.activeChapters);
+      const n = CARDS.filter(c => activeSet.has(c.ch)).length;
+      document.getElementById('quizPoolBadge').textContent = n + ' لغت فعال';
+    }
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function startQuiz() {
+      ensureAppDataReady();
+      const activeSet = new Set(appData.activeChapters);
+      const pool = CARDS.filter(c => activeSet.has(c.ch));
+      if (pool.length < 4) {
+        showToast('حداقل ۴ لغت در فصل‌های فعال لازم است!');
+        return;
+      }
+      const mode = document.getElementById('quizMode').value;
+      const reqCount = parseInt(document.getElementById('quizCount').value, 10) || 20;
+      const chosen = shuffle(pool).slice(0, Math.min(reqCount, pool.length));
+
+      quizQuestions = chosen.map(card => {
+        let qType = mode;
+        if (mode === 'mixed') {
+          const r = Math.random();
+          qType = r < 0.45 ? 'en2fa' : (r < 0.8 ? 'fa2en' : 'cloze');
+        }
+        const distractors = shuffle(CARDS.filter(c => c.id !== card.id && c.fa !== card.fa)).slice(0, 3);
+        const allOpts = shuffle([card, ...distractors]);
+        let promptType = '', promptText = '', options = [];
+
+        if (qType === 'en2fa') {
+          promptType = 'معنی فارسی واژه زیر چیست؟';
+          promptText = card.en;
+          options = allOpts.map(o => ({ text: o.fa, isCorrect: o.id === card.id, dir: 'rtl' }));
+        } else if (qType === 'fa2en') {
+          promptType = 'معادل انگلیسی واژه زیر کدام است؟';
+          promptText = card.fa;
+          options = allOpts.map(o => ({ text: o.en, isCorrect: o.id === card.id, dir: 'ltr' }));
+        } else {
+          promptType = 'کدام واژه جای خالی را کامل می‌کند؟';
+          const escaped = card.en.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          const re = new RegExp(escaped.split('/')[0].trim(), 'i');
+          promptText = re.test(card.ex) ? card.ex.replace(re, ' ______ ') : ('______ : ' + card.exFa);
+          options = allOpts.map(o => ({ text: o.en, isCorrect: o.id === card.id, dir: 'ltr' }));
+        }
+        return { card, qType, promptType, promptText, options };
+      });
+
+      quizIdx = 0;
+      quizScore = 0;
+      quizMistakes = [];
+      quizSeconds = 0;
+      clearInterval(quizTimerHandle);
+      quizTimerHandle = setInterval(() => {
+        quizSeconds++;
+        const m = String(Math.floor(quizSeconds / 60)).padStart(2, '0');
+        const s = String(quizSeconds % 60).padStart(2, '0');
+        document.getElementById('quizTimer').textContent = '⏱ ' + m + ':' + s;
+      }, 1000);
+
+      document.getElementById('quizSetup').classList.add('hidden');
+      document.getElementById('quizResult').classList.add('hidden');
+      document.getElementById('quizActive').classList.remove('hidden');
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      const q = quizQuestions[quizIdx];
+      quizAnswered = false;
+      document.getElementById('quizProgress').textContent = 'سؤال ' + (quizIdx + 1) + ' از ' + quizQuestions.length;
+      document.getElementById('quizPromptType').textContent = q.promptType;
+      const pEl = document.getElementById('quizPromptText');
+      pEl.textContent = q.promptText;
+      pEl.style.direction = (q.qType === 'fa2en') ? 'rtl' : 'ltr';
+      document.getElementById('quizSpeakBtn').classList.toggle('hidden', q.qType === 'fa2en');
+      document.getElementById('btnQuizNext').classList.add('hidden');
+
+      const optsEl = document.getElementById('quizOptions');
+      optsEl.innerHTML = '';
+      q.options.forEach((opt, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-opt';
+        btn.style.direction = opt.dir;
+        btn.innerHTML = `<span>${opt.text}</span>`;
+        btn.onclick = () => selectQuizOption(i, btn);
+        optsEl.appendChild(btn);
+      });
+    }
+
+    function speakQuizWord() {
+      const q = quizQuestions[quizIdx];
+      if (q) speakText(q.card.en, 1.0);
+    }
+
+    function selectQuizOption(idx, btnEl) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+      const q = quizQuestions[quizIdx];
+      const buttons = document.querySelectorAll('#quizOptions .quiz-opt');
+      q.options.forEach((o, i) => {
+        if (o.isCorrect) buttons[i].classList.add('correct');
+      });
+      if (q.options[idx].isCorrect) {
+        quizScore++;
+      } else {
+        btnEl.classList.add('wrong');
+        quizMistakes.push(q.card);
+      }
+      const nextBtn = document.getElementById('btnQuizNext');
+      nextBtn.textContent = (quizIdx === quizQuestions.length - 1) ? 'مشاهده کارنامه 🏆' : 'سؤال بعدی ←';
+      nextBtn.classList.remove('hidden');
+    }
+
+    function nextQuizQuestion() {
+      if (quizIdx < quizQuestions.length - 1) {
+        quizIdx++;
+        renderQuizQuestion();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    function finishQuiz() {
+      clearInterval(quizTimerHandle);
+      document.getElementById('quizActive').classList.add('hidden');
+      document.getElementById('quizResult').classList.remove('hidden');
+      const pct = Math.round((quizScore / quizQuestions.length) * 100);
+      document.getElementById('quizScoreBig').textContent = pct + '%';
+      document.getElementById('quizStatsText').textContent =
+        'پاسخ صحیح: ' + quizScore + ' از ' + quizQuestions.length + ' · غلط: ' + quizMistakes.length;
+      document.getElementById('btnStarMistakes').classList.toggle('hidden', quizMistakes.length === 0);
+
+      const mList = document.getElementById('quizMistakesList');
+      if (quizMistakes.length === 0) {
+        mList.innerHTML = '<div style="text-align:center;color:var(--green);font-weight:700;">عالی بود! هیچ اشتباهی نداشتی 👏</div>';
+      } else {
+        mList.innerHTML = '<div style="font-size:0.8rem;color:var(--gold-300);margin-bottom:6px;font-weight:700;">مرور پاسخ‌های اشتباه:</div>' +
+          quizMistakes.map(c => `
+            <div class="dict-row">
+              <div class="dict-main">
+                <div class="dict-en">${c.en}</div>
+                <div class="dict-fa">${c.fa}</div>
+              </div>
+              <button class="btn-sm" onclick="speakText('${c.en.replace(/'/g, "\\'")}', 1.0)">🔊</button>
+            </div>
+          `).join('');
+      }
+    }
+
+    async function starQuizMistakes() {
+      ensureAppDataReady();
+      quizMistakes.forEach(c => { appData.starred[c.id] = true; });
+      await saveAppData();
+      showToast(quizMistakes.length + ' لغت به ستاره‌دارها اضافه شد ⭐');
+    }
+
+    function resetQuizUI() {
+      clearInterval(quizTimerHandle);
+      document.getElementById('quizActive').classList.add('hidden');
+      document.getElementById('quizResult').classList.add('hidden');
+      document.getElementById('quizSetup').classList.remove('hidden');
+    }
+
+    // Dictionary Tab
+    function initDictFilter() {
+      const sel = document.getElementById('dictChapterFilter');
+      CHAPTERS.forEach(ch => {
+        const opt = document.createElement('option');
+        opt.value = ch.id;
+        opt.textContent = ch.title;
+        sel.appendChild(opt);
+      });
+    }
+
+    function renderDictionary() {
+      const q = (document.getElementById('dictSearch').value || '').trim().toLowerCase();
+      const chVal = document.getElementById('dictChapterFilter').value;
+      const filtered = CARDS.filter(c => {
+        if (chVal !== 'all' && String(c.ch) !== chVal) return false;
+        if (!q) return true;
+        return c.en.toLowerCase().includes(q) || c.fa.includes(q) || c.pr.includes(q);
+      });
+      document.getElementById('dictCountBadge').textContent = filtered.length + ' لغت';
+      const list = document.getElementById('dictList');
+      list.innerHTML = filtered.slice(0, 120).map(c => `
+        <div class="dict-row">
+          <div class="dict-main">
+            <div class="dict-en">${c.en}</div>
+            <div class="dict-fa">${c.fa}</div>
+            <div class="dict-pr">${c.pr}</div>
+          </div>
+          <button class="btn-sm" onclick="speakText('${c.en.replace(/'/g, "\\'")}', 1.0)">🔊</button>
+        </div>
+      `).join('') + (filtered.length > 120 ? '<div style="text-align:center;font-size:0.76rem;color:var(--text-muted);padding:8px;">برای دیدن موارد بیشتر جست‌وجو یا فصل را فیلتر کنید.</div>' : '');
+    }
+
+    // Pomodoro Timer with Web Audio Chime
+    function playChime() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(880, ctx.currentTime);
+        gain.gain.setValueAtTime(0.2, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.8);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.8);
+      } catch (e) {}
+    }
+
+    function updatePomoUI() {
+      const m = String(Math.floor(pomoSeconds / 60)).padStart(2, '0');
+      const s = String(pomoSeconds % 60).padStart(2, '0');
+      document.getElementById('pomoDisplay').textContent = m + ':' + s;
+      document.getElementById('pomoModeLabel').textContent = pomoIsBreak ? 'استراحت ۵ دقیقه‌ای' : 'تمرکز ۲۵ دقیقه‌ای';
+      document.getElementById('btnPomoStart').textContent = pomoRunning ? '⏸ توقف' : '▶ شروع';
+    }
+
+    function togglePomodoro() {
+      if (pomoRunning) {
+        clearInterval(pomoHandle);
+        pomoRunning = false;
+      } else {
+        pomoRunning = true;
+        pomoHandle = setInterval(() => {
+          pomoSeconds--;
+          if (pomoSeconds <= 0) {
+            playChime();
+            pomoIsBreak = !pomoIsBreak;
+            pomoSeconds = (pomoIsBreak ? 5 : 25) * 60;
+            showToast(pomoIsBreak ? 'وقت استراحت ۵ دقیقه‌ای! ☕' : 'شروع تمرکز ۲۵ دقیقه‌ای! 🔥');
+          }
+          updatePomoUI();
+        }, 1000);
+      }
+      updatePomoUI();
+    }
+
+    function resetPomodoro() {
+      clearInterval(pomoHandle);
+      pomoRunning = false;
+      pomoIsBreak = false;
+      pomoSeconds = 25 * 60;
+      updatePomoUI();
+    }
+
+    // Exam Countdown
+    function updateCountdownUI() {
+      ensureAppDataReady();
+      document.getElementById('examDateInput').value = appData.examDate;
+      const diff = Math.ceil((new Date(appData.examDate).getTime() - Date.now()) / 86400000);
+      const txt = diff > 0 ? (diff + ' روز تا آزمون') : (diff === 0 ? 'روز آزمون!' : 'آزمون گذشت');
+      document.getElementById('countdownPill').textContent = '⏳ ' + txt;
+      document.getElementById('examDaysLeft').textContent = txt;
+    }
+
+    async function updateExamDate(val) {
+      ensureAppDataReady();
+      if (!val) return;
+      appData.examDate = val;
+      await saveAppData();
+      updateCountdownUI();
+    }
+
+    // Backup & Restore
+    function exportBackupJSON() {
+      ensureAppDataReady();
+      const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'sahand-pe3-backup.json';
+      a.click();
+      showToast('فایل پشتیبان دانلود شد 💾');
+    }
+
+    function importBackupJSON(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (parsed && typeof parsed === 'object') {
+            appData = parsed;
+            ensureAppDataReady();
+            await saveAppData();
+            syncLimitInputs();
+            updateCountdownUI();
+            updateAutoSpeakBtn();
+            rebuildReviewQueue();
+            showToast('پشتیبان با موفقیت بازیابی شد ✅');
+          }
+        } catch (err) {
+          showToast('فایل JSON معتبر نیست!');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    async function resetAllProgress() {
+      if (!confirm('آیا مطمئن هستید که تمام پیشرفت لایتنر و ستاره‌دارها پاک شود؟')) return;
+      appData = createDefaultAppData();
+      await saveAppData();
+      syncLimitInputs();
+      updateCountdownUI();
+      updateAutoSpeakBtn();
+      rebuildReviewQueue();
+      showToast('پیشرفت با موفقیت پاکسازی شد');
+    }
+
+    function copySupportPhone() {
+      const phone = '09150100935';
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(phone).then(() => showToast('شماره 09150100935 کپی شد 📋'));
+      } else {
+        showToast('شماره پشتیبانی: 09150100935');
+      }
+    }
+
+    // PWA Installation & Service Worker
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      document.getElementById('installPromptArea').classList.remove('hidden');
+    });
+
+    function openInstallModal() {
+      document.getElementById('installModal').classList.add('open');
+    }
+
+    function closeInstallModal() {
+      document.getElementById('installModal').classList.remove('open');
+    }
+
+    async function triggerNativeInstall() {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      const res = await deferredInstallPrompt.userChoice;
+      if (res.outcome === 'accepted') {
+        showToast('اپلیکیشن با موفقیت نصب شد 🎉');
+        closeInstallModal();
+      }
+      deferredInstallPrompt = null;
+      document.getElementById('installPromptArea').classList.add('hidden');
+    }
+
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    // Keyboard Shortcuts
+    document.addEventListener('keydown', (e) => {
+      if (!document.getElementById('tab-review').classList.contains('active')) return;
+      if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT')) return;
+      if (e.code === 'Space') {
+        e.preventDefault();
+        if (!isFlipped) flipCard();
+      } else if (isFlipped && ['1','2','3','4'].includes(e.key)) {
+        rateCard(parseInt(e.key, 10));
+      } else if (e.key === 's' || e.key === 'S') {
+        toggleStarCurrent();
+      } else if (e.key === 'ArrowLeft') {
+        navigateCard(1);
+      } else if (e.key === 'ArrowRight') {
+        navigateCard(-1);
+      }
+    });
+
+    // Toast helper
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { t.style.display = 'none'; }, 2600);
+    }
+
+    // Boot App
+    window.addEventListener('DOMContentLoaded', async () => {
+      await loadAppData();
+      ensureAppDataReady();
+      initDictFilter();
+      syncLimitInputs();
+      updateCountdownUI();
+      updateAutoSpeakBtn();
+      updatePomoUI();
+      renderManageCourses();
+      rebuildReviewQueue();
+    });
+  </script>
+</body>
+</html>
